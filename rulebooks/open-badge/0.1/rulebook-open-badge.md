@@ -102,13 +102,14 @@ None.
 | --- | --- | --- | --- |
 | `vct` | The attestation type, see [section 3.2](#32-sd-jwt-vc-based-encoding). | URI | `https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json` |
 | `iss` | The issuer. It SHALL be the issuer's Entity Identifier in the federation of [chapter 5](#5-trust-anchors). | URI | `https://badges.example.com` |
-| `cnf` | The public key the attestation is bound to ([chapter 4](#4-attestation-usage)). | JWK | `{"jwk": {"kty": "EC", "crv": "P-256", …}}` |
 
 ### 2.6 Optional metadata
 
 | Data Identifier | Definition | Data type | Example value |
 | --- | --- | --- | --- |
 | `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). It SHOULD be present. | string | `sha256-T1j+SLe0gmZD9ExNTRDzOFPg/QcaOJf5XXeewwsbmZA=` |
+| `cnf` | The public key the attestation is bound to, if the issuer binds it ([chapter 4](#4-attestation-usage)). | JWK | `{"jwk": {"kty": "EC", "crv": "P-256", …}}` |
+| `fed` | The issuer's Entity Identifier in the federation of [chapter 5](#5-trust-anchors). If present, it SHALL equal `iss`. | URI | `https://badges.example.com` |
 | `iat` | When the attestation was issued. | number (seconds since the epoch) | `1792108800` |
 | `nbf` | Start of validity (Open Badges `validFrom`). | number | `1792108800` |
 | `exp` | End of validity (Open Badges `validUntil`). | number | `1918339200` |
@@ -128,7 +129,9 @@ This version of the Rulebook doesn't define an ISO/IEC 18013-5 (mdoc) encoding.
 
 ### 3.2 SD-JWT VC-based encoding
 
-An attestation of this type SHALL be an SD-JWT VC as specified in [SD-JWT VC], with the JWT header `typ` `dc+sd-jwt`. Attestations SHALL comply with the SD-JWT VC profile of [HAIP] (ARB_01b; see [Annex A](#annex-a-open-issues), item 4).
+An attestation of this type SHALL be an SD-JWT VC as specified in [SD-JWT VC], with the JWT header `typ` `dc+sd-jwt`.
+
+This Rulebook deliberately doesn't require the SD-JWT VC profile of [HAIP] (ARB_01b). HAIP is a profile for high-assurance credentials. An attestation of this type is a non-qualified EAA, issued at the level of security of the catalogue record, and it isn't necessarily device-bound ([chapter 4](#4-attestation-usage)).
 
 The Verifiable Credential Type is:
 
@@ -145,7 +148,7 @@ Each attribute of chapter 2 is encoded as a top-level claim of the same name. Ob
 Following ARB_30:
 
 - The claims that identify the holder (`sub`, `name`, `given_name`, `family_name` and `identifier`) SHALL be selectively disclosable. The holder can then present the achievement without revealing who they are.
-- The metadata of sections 2.5 and 2.6 SHALL NOT be selectively disclosable, as [SD-JWT VC] requires for `iss`, `nbf`, `exp`, `cnf`, `vct`, `vct#integrity` and `status`. The same applies to `iat` and `category`. `jti` is the exception: it MAY be selectively disclosable, because a credential identifier lets Relying Parties link presentations.
+- The metadata of sections 2.5 and 2.6 SHALL NOT be selectively disclosable, as [SD-JWT VC] requires for `iss`, `nbf`, `exp`, `cnf`, `vct`, `vct#integrity` and `status`. The same applies to `iat`, `fed` and `category`. `jti` is the exception: it MAY be selectively disclosable, because a credential identifier lets Relying Parties link presentations.
 - All other claims MAY be selectively disclosable, at the issuer's choice. This applies to every top-level claim, to every nested property and to every array entry, unless this list says otherwise.
 
 The type metadata of version 3 doesn't carry Claim Selective Disclosure Metadata (ARB_31). A later version of the type metadata SHOULD add `"sd": "always"` to the holder's identifying claims and `"sd": "allowed"` to the others.
@@ -192,6 +195,7 @@ Following ARB_06b, the following claim names are Private Names specific to this 
 | `evidence` | `evidence` | array of objects | Open Badges `evidence` | MAY |
 | `endorsement` | `endorsement` | array of objects | Open Badges `endorsement` | MAY |
 | `endorsementJwt` | `endorsementJwt` | array of strings | Open Badges `endorsementJwt` | MAY |
+| `fed` | `fed` | string | The issuer's OpenID Federation Entity Identifier, as [DIIP] uses it | MUST NOT |
 | `category` | `category` | string | [ETSI TS 119 472-1]; value `eaa:eu:non-qualified` | MUST NOT |
 | other Open Badges terms | the Open Badges name | as in [Open Badges 3.0] | | MAY |
 
@@ -231,9 +235,22 @@ This version of the Rulebook doesn't define a W3C VCDM encoding for EUDI Wallets
 
 ## 4 Attestation usage
 
-An attestation of this type SHALL be device-bound: it SHALL contain a `cnf` claim with the public key whose possession the Wallet Unit proved during issuance ([OpenID4VCI] proof of possession). A Relying Party SHOULD request a Key Binding JWT when the holder's control of the attestation matters to it.
+Holder binding is optional, and the catalogue record says `bindingType` `none`.
 
-An attestation of this type is not cryptographically bound to another attestation, such as a PID. This Rulebook doesn't use the `cryptographically_bound_to` attribute (ARB_28). A Relying Party that needs to tie the attestation to a person can compare `given_name` and `family_name` with a PID presented in the same transaction.
+- An issuer MAY bind the attestation to a key of the Wallet Unit with a `cnf` claim, for example because a wallet refuses unbound credentials. If it does, the key SHALL be one whose possession the Wallet Unit proved during issuance ([OpenID4VCI] proof of possession).
+- A Relying Party SHALL NOT reject an attestation of this type only because it has no `cnf`, or because it is presented without a Key Binding JWT.
+
+The reasons are:
+
+- **Portability.** The holder should be able to move the attestation from one wallet to another. A device-bound attestation can't be moved, only issued again.
+- **Presentation by a third party.** The subject isn't always the one who presents the attestation. For example, an employer may present an employee's attestation to an authority as proof that the employee has a skill.
+- **Weak grounds for a device key.** Issuers of this type don't necessarily authenticate the holder strongly. For example, an issuer may issue from a study record that the subject shared as a link, and anyone who has the link can obtain the attestation. A device key would then prove possession of a key, not that the holder is the subject.
+
+The subject is identified by the attributes instead. An attestation of this type normally carries the subject's name (`name`, `given_name`, `family_name` and `identifier`), and a Relying Party that needs to know that the attestation belongs to the person in front of it SHALL request those claims and compare them with a PID or another identity attestation presented in the same transaction. A holder who withholds the name presents a bearer credential, which proves only that some person has the achievement.
+
+This attribute-based binding can't be expressed in the catalogue record: TS11's `bindingType` values `claim`, `key` and `biometric` are forms of cryptographic or biometric binding.
+
+An attestation of this type is not cryptographically bound to another attestation, such as a PID. This Rulebook doesn't use the `cryptographically_bound_to` attribute (ARB_28).
 
 The attestation is meant for presentation to any Relying Party that accepts proof of an achievement, such as an employer, an educational institution or a service giving a benefit to holders of a qualification. This Rulebook places no restriction on which Relying Parties may request it. Prior authentication of the user with a particular eID means isn't required by this Rulebook; it depends on how the issuer establishes the achievement.
 
@@ -243,7 +260,9 @@ Trust in issuers of this attestation type is established with [OpenID Federation
 
 - The trust anchor's Entity Identifier is `https://findy.trustregistry.eu`. **This is a placeholder for version 0.1 and will change in version 1.0.**
 - An issuer SHALL be an entity in that federation, with a trust chain that resolves from its Entity Identifier to the trust anchor. Its Entity Identifier SHALL be the `iss` of the attestations it issues.
-- The issuer's entity configuration SHALL publish `openid_credential_issuer` metadata, and the key that signs the attestation SHALL be resolvable from the issuer's federation metadata or from a `trust_chain` header in the attestation.
+- The issuer SHALL publish an Entity Configuration at `/.well-known/openid-federation` under its Entity Identifier, with `authority_hints` leading to the trust anchor. Its `metadata` SHALL include `openid_credential_issuer`, whose `jwks` contains the key that signs the attestation, identified by the `kid` of the attestation's JWT header. It SHOULD also include the same keys in `vc_issuer.jwks`, where [DIIP] looks for them.
+- The issuer SHOULD add the `fed` claim to its attestations.
+- An issuer MAY also publish `/.well-known/jwt-vc-issuer` metadata with the same keys, for wallets that don't support OpenID Federation. That metadata doesn't establish trust in the issuer.
 - A Relying Party SHALL verify the attestation's signature with a key it has obtained through a valid trust chain to the trust anchor, and SHALL reject an attestation whose issuer has no valid trust chain.
 
 The federation MAY use trust marks to show that an issuer is entitled to issue this type. Version 0.1 doesn't define one ([Annex A](#annex-a-open-issues), item 2).
@@ -261,7 +280,7 @@ This type is a non-qualified EAA, so the requirement for PID, QEAA and PuB-EAA t
 ## 7 Compliance
 
 - **Legal category:** non-qualified electronic attestation of attributes under the [European Digital Identity Regulation]. Registration in the catalogue of attestations is optional for this category ([EC TS11], section 4.1).
-- **Format:** SD-JWT VC ([SD-JWT VC]) with the [HAIP] profile, issued over [OpenID4VCI] and presented over [OpenID4VP].
+- **Format:** SD-JWT VC ([SD-JWT VC]), issued over [OpenID4VCI] and presented over [OpenID4VP]. Not the [HAIP] profile, which is meant for high-assurance credentials ([section 3.2](#32-sd-jwt-vc-based-encoding)).
 - **Data model:** [Open Badges 3.0] (1EdTech).
 - **Trust model:** [OpenID Federation], which [EC TS11] allows for non-qualified EAAs.
 - **Catalogue record:** the `SchemaMeta` record in [`schema-meta.json`](schema-meta.json) follows the data model of [EC TS11], Annex A.2.
@@ -282,6 +301,7 @@ This type is a non-qualified EAA, so the requirement for PID, QEAA and PuB-EAA t
 | [OpenID4VCI] | [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) |
 | [OpenID4VP] | [OpenID for Verifiable Presentations 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html) |
 | [OpenID Federation] | [OpenID Federation 1.0](https://openid.net/specs/openid-federation-1_0.html) |
+| [DIIP] | [Decentralized Identity Interop Profile (DIIP)](https://fidescommunity.github.io/DIIP/) |
 | [Token Status List] | [IETF, Token Status List](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/) |
 | [OIDC] | [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html) |
 | [RFC 7519] | [JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519) |
@@ -295,11 +315,10 @@ Questions to resolve before version 1.0:
 1. **Trust anchor.** `https://findy.trustregistry.eu` is a placeholder. Version 1.0 names the federation's real trust anchor, in this Rulebook and in `schema-meta.json`.
 2. **Entitlement to issue.** Should the federation have a trust mark for issuers of this type, and who grants it? Today any entity in the federation could issue an Open Badge.
 3. **Level of security.** `schema-meta.json` gives `attestationLoS` `iso_18045_basic`. Issuers establish achievements in very different ways, so the Rulebook may need to state minimum issuance requirements ([OpenID4VCI], Annex D.2) or allow issuers to state a higher level.
-4. **HAIP conformance.** Check the HAIP SD-JWT VC profile's requirements for issuer key resolution (for example an `x5c` header) against the OpenID Federation key resolution of chapter 5, and against the `jwt-vc-issuer` metadata that existing issuers of this type publish.
-5. **Holder binding.** This Rulebook makes `cnf` mandatory (`bindingType` `key`), while the type metadata's documentation leaves holder binding to the issuer. Confirm that unbound badges have no place in the EUDI ecosystem.
-6. **Schema URI.** [EC TS11] says the catalogue provider assigns the persistent schema URI on registration. Agree whether the existing `vct` URL can be the schema URI, since it is already in issued attestations. Also agree the syntax of the optional `#integrity` suffix for `rulebookURI` and `uri`; version 0.1 leaves it out.
-7. **Selective disclosure metadata.** Publish a type metadata version with `sd` values that match [section 3.2](#32-sd-jwt-vc-based-encoding) (ARB_31).
-8. **Versioning.** The type metadata is versioned v1, v2, v3; the Rulebook and `SchemaMeta` use SemVer. Decide how the two map from version 1.0 on.
+4. **Attribute-based binding.** [Chapter 4](#4-attestation-usage) binds the attestation to its subject through the name claims, which TS11's `bindingType` can't express. Propose a value for it (for example to ETSI EN 319 482-3, which is based on TS11), or record `none` with a reference to chapter 4.
+5. **Schema URI.** [EC TS11] says the catalogue provider assigns the persistent schema URI on registration. Agree whether the existing `vct` URL can be the schema URI, since it is already in issued attestations. Also agree the syntax of the optional `#integrity` suffix for `rulebookURI` and `uri`; version 0.1 leaves it out.
+6. **Selective disclosure metadata.** Publish a type metadata version with `sd` values that match [section 3.2](#32-sd-jwt-vc-based-encoding) (ARB_31).
+7. **Versioning.** The type metadata is versioned v1, v2, v3; the Rulebook and `SchemaMeta` use SemVer. Decide how the two map from version 1.0 on.
 
 [ARF]: https://eudi.dev/latest/
 [Topic 12]: https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/
@@ -312,6 +331,7 @@ Questions to resolve before version 1.0:
 [OpenID4VCI]: https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html
 [OpenID4VP]: https://openid.net/specs/openid-4-verifiable-presentations-1_0.html
 [OpenID Federation]: https://openid.net/specs/openid-federation-1_0.html
+[DIIP]: https://fidescommunity.github.io/DIIP/
 [Token Status List]: https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/
 [OIDC]: https://openid.net/specs/openid-connect-core-1_0.html
 [RFC 7519]: https://www.rfc-editor.org/rfc/rfc7519

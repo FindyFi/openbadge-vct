@@ -9,7 +9,7 @@
     }
   ],
   "attestationLoS": "iso_18045_basic",
-  "bindingType": "key",
+  "bindingType": "none",
   "supportedFormats": ["dc+sd-jwt"],
   "schemaURIs": [
     {
