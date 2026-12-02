@@ -39,7 +39,7 @@ This document uses the terminology of the [ARF] and of [Open Badges 3.0]. In add
 
 ### 2.1 Introduction
 
-The attributes are those of an Open Badges credential, under the same names and with the same semantics and data types. An issuer can therefore convert an Open Badges credential mechanically into an attestation of this type, and back. Three Open Badges properties are renamed, because the top level of the attestation describes the holder, as in OpenID Connect:
+The attributes are those of an Open Badges credential, under the same names and with the same semantics and data types. An issuer can therefore convert an Open Badges credential mechanically into an attestation of this type. Three Open Badges properties are renamed, because the top level of the attestation describes the holder, as in OpenID Connect:
 
 | Open Badges property | Attribute in this type |
 | --- | --- |
@@ -92,7 +92,7 @@ The data types are those of [Open Badges 3.0]. *DateTime* is an ISO 8601 date an
 
 ### 2.4 Conditional attributes
 
-None.
+At least one of `sub` and `identifier` ([section 2.3](#23-optional-attributes)) SHALL be present, as [Open Badges 3.0] requires either `credentialSubject.id` or at least one `identifier`. `name`, `given_name` and `family_name` don't satisfy this condition on their own: an issuer that identifies the holder by name SHALL also include the name as an `identifier` with `identityType` `name`.
 
 ### 2.5 Mandatory metadata
 
