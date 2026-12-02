@@ -10,8 +10,6 @@
 
 **Machine-readable schema:** [`schema-meta.json`](schema-meta.json) (the `SchemaMeta` record of [EC TS11], section 4.3)
 
-> This is a draft for discussion. It hasn't been accepted, and it isn't registered in the European Commission's catalogue of attestations. The trust anchor in [chapter 5](#5-trust-anchors) is a placeholder that changes in version 1.0. [Annex A](#annex-a-open-issues) lists the questions still open.
-
 ## 1 Introduction
 
 ### 1.1 Document scope and purpose
@@ -151,8 +149,6 @@ Following ARB_30:
 - The metadata of sections 2.5 and 2.6 SHALL NOT be selectively disclosable, as [SD-JWT VC] requires for `iss`, `nbf`, `exp`, `cnf`, `vct`, `vct#integrity` and `status`. The same applies to `iat`, `fed` and `category`. `jti` is the exception: it MAY be selectively disclosable, because a credential identifier lets Relying Parties link presentations.
 - All other claims MAY be selectively disclosable, at the issuer's choice. This applies to every top-level claim, to every nested property and to every array entry, unless this list says otherwise.
 
-The type metadata of version 3 doesn't carry Claim Selective Disclosure Metadata (ARB_31). A later version of the type metadata SHOULD add `"sd": "always"` to the holder's identifying claims and `"sd": "allowed"` to the others.
-
 #### Claims registered with IANA
 
 | Data Identifier | Attribute identifier | Encoding format | Reference/Notes | Disclosable |
@@ -246,13 +242,13 @@ The reasons are:
 - **Presentation by a third party.** The subject isn't always the one who presents the attestation. For example, an employer may present an employee's attestation to an authority as proof that the employee has a skill.
 - **Weak grounds for a device key.** Issuers of this type don't necessarily authenticate the holder strongly. For example, an issuer may issue from a study record that the subject shared as a link, and anyone who has the link can obtain the attestation. A device key would then prove possession of a key, not that the holder is the subject.
 
-The subject is identified by the attributes instead. An attestation of this type normally carries the subject's name (`name`, `given_name`, `family_name` and `identifier`), and a Relying Party that needs to know that the attestation belongs to the person in front of it SHALL request those claims and compare them with a PID or another identity attestation presented in the same transaction. A holder who withholds the name presents a bearer credential, which proves only that some person has the achievement.
+The subject is identified by the attributes instead. An attestation of this type normally carries the subject's name (`name`, `given_name`, `family_name` and `identifier`), and a Relying Party that needs to know that the attestation belongs to the person in front of it SHALL request those claims and check them against the person's identity in some other way, for example against a PID presented in the same transaction or a physical identity document the person shows. A holder who withholds the name presents a bearer credential, which proves only that some person has the achievement.
 
 This attribute-based binding can't be expressed in the catalogue record: TS11's `bindingType` values `claim`, `key` and `biometric` are forms of cryptographic or biometric binding.
 
 An attestation of this type is not cryptographically bound to another attestation, such as a PID. This Rulebook doesn't use the `cryptographically_bound_to` attribute (ARB_28).
 
-The attestation is meant for presentation to any Relying Party that accepts proof of an achievement, such as an employer, an educational institution or a service giving a benefit to holders of a qualification. This Rulebook places no restriction on which Relying Parties may request it. Prior authentication of the user with a particular eID means isn't required by this Rulebook; it depends on how the issuer establishes the achievement.
+The attestation is meant for presentation to any Relying Party that accepts proof of an achievement, such as an employer, an educational institution or a service giving a benefit to holders of a qualification. This Rulebook places no restriction on which Relying Parties may request it. Prior authentication of the user with a particular eID means isn't required by this Rulebook; it depends on how the issuer establishes the achievement. Accordingly, the catalogue record gives the level of security `iso_18045_basic`.
 
 ## 5 Trust anchors
 
@@ -265,9 +261,7 @@ Trust in issuers of this attestation type is established with [OpenID Federation
 - An issuer MAY also publish `/.well-known/jwt-vc-issuer` metadata with the same keys, for wallets that don't support OpenID Federation. That metadata doesn't establish trust in the issuer.
 - A Relying Party SHALL verify the attestation's signature with a key it has obtained through a valid trust chain to the trust anchor, and SHALL reject an attestation whose issuer has no valid trust chain.
 
-The federation MAY use trust marks to show that an issuer is entitled to issue this type. Version 0.1 doesn't define one ([Annex A](#annex-a-open-issues), item 2).
-
-In the catalogue of attestations, this trust model is recorded as a `TrustAuthority` with `frameworkType` `openid_federation` ([EC TS11], section 4.3.3). [EC TS11] allows OpenID Federation only for non-qualified EAAs, which this type is.
+In the catalogue of attestations, this trust model is recorded as a `TrustAuthority` with `frameworkType` `openid_federation` ([EC TS11], section 4.3.3).
 
 ## 6 Revocation
 
@@ -280,9 +274,9 @@ This type is a non-qualified EAA, so the requirement for PID, QEAA and PuB-EAA t
 ## 7 Compliance
 
 - **Legal category:** non-qualified electronic attestation of attributes under the [European Digital Identity Regulation]. Registration in the catalogue of attestations is optional for this category ([EC TS11], section 4.1).
-- **Format:** SD-JWT VC ([SD-JWT VC]), issued over [OpenID4VCI] and presented over [OpenID4VP]. Not the [HAIP] profile, which is meant for high-assurance credentials ([section 3.2](#32-sd-jwt-vc-based-encoding)).
+- **Format:** SD-JWT VC ([SD-JWT VC]), issued over [OpenID4VCI] and presented over [OpenID4VP].
 - **Data model:** [Open Badges 3.0] (1EdTech).
-- **Trust model:** [OpenID Federation], which [EC TS11] allows for non-qualified EAAs.
+- **Trust model:** [OpenID Federation].
 - **Catalogue record:** the `SchemaMeta` record in [`schema-meta.json`](schema-meta.json) follows the data model of [EC TS11], Annex A.2.
 
 ## 8 References
@@ -313,12 +307,7 @@ This type is a non-qualified EAA, so the requirement for PID, QEAA and PuB-EAA t
 Questions to resolve before version 1.0:
 
 1. **Trust anchor.** `https://findy.trustregistry.eu` is a placeholder. Version 1.0 names the federation's real trust anchor, in this Rulebook and in `schema-meta.json`.
-2. **Entitlement to issue.** Should the federation have a trust mark for issuers of this type, and who grants it? Today any entity in the federation could issue an Open Badge.
-3. **Level of security.** `schema-meta.json` gives `attestationLoS` `iso_18045_basic`. Issuers establish achievements in very different ways, so the Rulebook may need to state minimum issuance requirements ([OpenID4VCI], Annex D.2) or allow issuers to state a higher level.
-4. **Attribute-based binding.** [Chapter 4](#4-attestation-usage) binds the attestation to its subject through the name claims, which TS11's `bindingType` can't express. Propose a value for it (for example to ETSI EN 319 482-3, which is based on TS11), or record `none` with a reference to chapter 4.
-5. **Schema URI.** [EC TS11] says the catalogue provider assigns the persistent schema URI on registration. Agree whether the existing `vct` URL can be the schema URI, since it is already in issued attestations. Also agree the syntax of the optional `#integrity` suffix for `rulebookURI` and `uri`; version 0.1 leaves it out.
-6. **Selective disclosure metadata.** Publish a type metadata version with `sd` values that match [section 3.2](#32-sd-jwt-vc-based-encoding) (ARB_31).
-7. **Versioning.** The type metadata is versioned v1, v2, v3; the Rulebook and `SchemaMeta` use SemVer. Decide how the two map from version 1.0 on.
+2. **Attribute-based binding.** [Chapter 4](#4-attestation-usage) binds the attestation to its subject through the name claims, which TS11's `bindingType` can't express.
 
 [ARF]: https://eudi.dev/latest/
 [Topic 12]: https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/

@@ -285,9 +285,6 @@ Issue it like a badge: sign the claims as a `dc+sd-jwt` with the `vct` above, an
 ## Attestation rulebook
 
 A draft [Attestation Rulebook](rulebooks/open-badge/0.1/rulebook-open-badge.md) specifies the Open Badge as an attestation type for EUDI Wallets, following the [EU rulebook template](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/tree/main/template). It sets the rules the type metadata can't express: which claims must or may be selectively disclosable, holder binding, trust through OpenID Federation, and revocation. [`schema-meta.json`](rulebooks/open-badge/0.1/schema-meta.json) is the matching machine-readable record for a catalogue of attestations ([EC TS11](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md), section 4.3).
-
-Version 0.1 is a draft for discussion: it hasn't been accepted, and its trust anchor is a placeholder. The rulebook's Annex A lists the open questions.
-
 ## Regenerating the examples
 
 `scripts/generate_examples.py` signs each `*-claims.json` in `examples/sd-jwt-vc/` with a new ES256 key and rewrites the other files in `examples/`. The claims that the type metadata marks `"sd": "never"` stay visible; the others become disclosures. It needs `pip install cryptography`.
