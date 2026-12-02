@@ -4,7 +4,7 @@
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-02 | Draft, not accepted | First draft. |
 
-**Schema Provider:** Findynet Osuuskunta
+**Schema Provider:** Findynet Cooperative
 
 **Contact and feedback:** [github.com/FindyFi/openbadge-vct/issues](https://github.com/FindyFi/openbadge-vct/issues)
 
