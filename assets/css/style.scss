@@ -1,0 +1,20 @@
+---
+---
+
+@import "jekyll-theme-primer";
+
+// Wider page than the theme's 1012px, for the rulebook's tables.
+.container-lg {
+  max-width: 1280px;
+}
+
+// The theme makes tables blocks that scroll sideways. Lay them out as tables
+// instead, so long cells wrap within the page width.
+.markdown-body table {
+  display: table;
+  width: 100%;
+}
+
+.markdown-body td code {
+  overflow-wrap: anywhere;
+}
