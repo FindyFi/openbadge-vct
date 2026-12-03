@@ -33,8 +33,9 @@ jobs:
         # and the README's {{placeholders}} must survive the build.
         run: |
           status=0
-          for f in index.html credentials/v2/OpenBadgeVCT credentials/v3/OpenBadgeVCT.json \
+          for f in index.html credentials/v2/OpenBadgeVCT credentials/v3/OpenBadgeVCT.json credentials/4.0.0/OpenBadgeVCT.json \
               credentials/student-status/v1/StudentStatusVCT credentials/student-status/v2/StudentStatusVCT.json \
+              credentials/student-status/3.0.0/StudentStatusVCT.json \
               examples/dcql-query.json \
               rulebooks/open-badge/0.1/rulebook-open-badge.html rulebooks/open-badge/0.1/schema-meta.json; do
             [ -e "_site/$f" ] || { echo "::error::_site/$f is missing"; status=1; }

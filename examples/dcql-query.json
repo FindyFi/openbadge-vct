@@ -4,7 +4,7 @@
       "id": "badge",
       "format": "dc+sd-jwt",
       "meta": {
-        "vct_values": ["https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json"]
+        "vct_values": ["https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json"]
       },
       "claims": [
         { "path": ["achievement", "name"] },

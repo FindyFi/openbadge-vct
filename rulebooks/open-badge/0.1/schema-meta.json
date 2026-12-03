@@ -14,7 +14,7 @@
   "schemaURIs": [
     {
       "formatIdentifier": "dc+sd-jwt",
-      "uri": "https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json"
+      "uri": "https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json"
     }
   ]
 }

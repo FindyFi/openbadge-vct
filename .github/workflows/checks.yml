@@ -15,11 +15,14 @@ jobs:
       - name: Compare each version with its tag
         # A version is frozen once its tag exists: its type metadata and its
         # card template, if it has its own. Open Badge versions are tagged
-        # v1, v2, …; Student status versions student-status-v1, ….
+        # v1, v2, v3, then SemVer v4.0.0, …; Student status versions
+        # student-status-v1, student-status-v2, then student-status-v3.0.0, ….
+        # A SemVer version's directory has no "v": credentials/4.0.0.
         run: |
           status=0
-          for tag in $(git tag --list | grep -E '^(student-status-)?v[0-9]+$'); do
+          for tag in $(git tag --list | grep -E '^(student-status-)?v[0-9]+(\.[0-9]+\.[0-9]+)?$'); do
             version="${tag##*-}"
+            case "$version" in *.*) version="${version#v}" ;; esac
             case "$tag" in
               student-status-*) dir="credentials/student-status/$version"; svg="templates/svg/StudentStatus_$version.svg" ;;
               *) dir="credentials/$version"; svg="templates/svg/OpenBadge_$version.svg" ;;

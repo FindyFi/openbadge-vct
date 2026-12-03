@@ -1,8 +1,8 @@
 {
   "iss": "https://badges.example.com",
   "iat": 1792476000,
-  "vct": "https://openbadge.digicredential.eu/credentials/student-status/v2/StudentStatusVCT.json",
-  "vct#integrity": "sha256-LCNGd4nH8InYuE9Pw3LFC3N75L6sBuH5XkLa8lcGVss=",
+  "vct": "https://openbadge.digicredential.eu/credentials/student-status/3.0.0/StudentStatusVCT.json",
+  "vct#integrity": "sha256-ctiCozvtO+JQcr7DiA3MfTXWIoJ2RP5XHEvLAZM6dQs=",
   "exp": 1819756799,
   "enrolment_status": "enrolled",
   "education_level": "6",
@@ -17,19 +17,19 @@
     "jwk": {
       "kty": "EC",
       "crv": "P-256",
-      "x": "ul5qNFGGnd5Ml3l8qHNMNxFemJjT9gvGqnGzQZfsO3Q",
-      "y": "mGhSZQZwecv7rk8oNGjeiPvTz0AJb-88J6fL2U0kN6A"
+      "x": "lh-eXkc-uh9fEe4wdYMm-u41ViS93oNgNQmqmqGpiH4",
+      "y": "_FVlJ8Du6ty_ggxRz23alU81Ga_98UKxfQtEYrowDyQ"
     }
   },
   "_sd": [
-    "1HjtHEIE_ZGmgISCmGEH-BcQCy9VUASz-r42UWMGHTk",
-    "4pI_Cu6GHeeKffip_mapGuQ_eCxaM8ZKNQHr8ROkZSI",
-    "5L9kkfB7pIa3en8A9AhOO_xKtG_5ovunGrB_zrMCg3A",
-    "8e28LUpWnVHhCzBlNDcdv9QzUSHkGEjDxLnDp2eb5ds",
-    "ZWG6oEjVxJRuMEaq2_exLKZiL1rC2v73RDoM6nnJbd4",
-    "e4-3Zn3lv8MO3o47aGOk8ky6-8kiXdotHJaEz64FwqY",
-    "kgoABWusioG26NPQGwyol9Mt3an0wieLP0ZirU4fHr8",
-    "wl2viuBNoqehztnUlEE-USCwfJ21QlqNCitdOq8up6k"
+    "6D0QBPn9tMT_RVZOtFDsCOna1nUDoT_nS9d3xJ82by4",
+    "DpRBOSHsM0lrP0hPSPfVjBqMP_DP4LOLKgFwfWm-rQw",
+    "FQhFFj2UW884lqM8c-k1jcsrsIwaQqNkqQ7ALVcbVZo",
+    "UOoizMI26NIsFAZKFq0uKJjl9yTWl2kWfoLTXwsQ2iM",
+    "dwd1LTzu8aJMDqIIlSsEoSbCEHKgwL7zwX-_pwseXUw",
+    "gOwwbdM1lo-Fs1tvJ8RQoFrKyd6Da0hE_tASbJD-u30",
+    "jxXOSjG6_gCEl62Z5kH02JCjaNN2Hz4wLlp_bZGvhxM",
+    "tpWI6y4n1BkvQQaXWub0UkdO-U-hqK2PxtFuoDWFXeI"
   ],
   "_sd_alg": "sha-256"
 }
