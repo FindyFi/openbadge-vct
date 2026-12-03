@@ -51,7 +51,7 @@ The properties of `credentialSubject` become attributes at the top level. `crede
 
 JSON-LD properties (`@context`, `type`, in nested objects too) and the Open Badges `proof` are left out. The attestation's own signature replaces the proof.
 
-Following ARB_12 of [Topic 12], an attestation of this type MAY carry the `category` metadata of [ETSI TS 119 472-1] with the value `eaa:eu:non-qualified` ([section 2.6](#26-optional-metadata)).
+Regarding ARB_12 of [Topic 12]: an attestation of this type is a non-qualified EAA, so it SHALL NOT carry the `category` claim. [ETSI TS 119 472-1] reserves that claim for QEAA and PuB-EAA (requirement EAA-5.2.2.1-01).
 
 The data types are those of [Open Badges 3.0]. *DateTime* is an ISO 8601 date and time in UTC, such as `2026-06-12T00:00:00Z`. Object types (*Achievement*, *Profile*, *Result*, …) are the Open Badges classes of the same name, without `type`.
 
@@ -113,7 +113,6 @@ At least one of `sub` and `identifier` ([section 2.3](#23-optional-attributes)) 
 | `exp` | End of validity (Open Badges `validUntil`). | number | `1918339200` |
 | `jti` | Identifier of the credential (Open Badges `id`). | string | `urn:uuid:7c1d4e2a-9f3b-4a6c-8e5d-2b7f0a913c48` |
 | `status` | Status information for revocation ([chapter 6](#6-revocation)). | object | `{"status_list": {"idx": 4182, "uri": "https://badges.example.com/status/1"}}` |
-| `category` | Legal category of the attestation (ARB_12). If present, its value SHALL be `eaa:eu:non-qualified`. | string | `eaa:eu:non-qualified` |
 
 ### 2.7 Conditional metadata
 
@@ -146,7 +145,7 @@ Each attribute of chapter 2 is encoded as a top-level claim of the same name. Ob
 Following ARB_30:
 
 - The claims that identify the holder (`sub`, `name`, `given_name`, `family_name` and `identifier`) SHALL be selectively disclosable. The holder can then present the achievement without revealing who they are.
-- The metadata of sections 2.5 and 2.6 SHALL NOT be selectively disclosable, as [SD-JWT VC] requires for `iss`, `nbf`, `exp`, `cnf`, `vct`, `vct#integrity` and `status`. The same applies to `iat`, `fed` and `category`. `jti` is the exception: it MAY be selectively disclosable, because a credential identifier lets Relying Parties link presentations.
+- The metadata of sections 2.5 and 2.6 SHALL NOT be selectively disclosable, as [SD-JWT VC] requires for `iss`, `nbf`, `exp`, `cnf`, `vct`, `vct#integrity` and `status`. The same applies to `iat` and `fed`. `jti` is the exception: it MAY be selectively disclosable, because a credential identifier lets Relying Parties link presentations.
 - All other claims MAY be selectively disclosable, at the issuer's choice. This applies to every top-level claim, to every nested property and to every array entry, unless this list says otherwise.
 
 #### Claims registered with IANA
@@ -192,7 +191,6 @@ Following ARB_06b, the following claim names are Private Names specific to this 
 | `endorsement` | `endorsement` | array of objects | Open Badges `endorsement` | MAY |
 | `endorsementJwt` | `endorsementJwt` | array of strings | Open Badges `endorsementJwt` | MAY |
 | `fed` | `fed` | string | The issuer's OpenID Federation Entity Identifier, as [DIIP] uses it | MUST NOT |
-| `category` | `category` | string | [ETSI TS 119 472-1]; value `eaa:eu:non-qualified` | MUST NOT |
 | other Open Badges terms | the Open Badges name | as in [Open Badges 3.0] | | MAY |
 
 Issuers MAY add further claims for their own purposes, such as flat text versions of a grade for wallets that show nested claims poorly. Such claims SHOULD use collision-resistant names (Public Names as defined in [RFC 7519]) unless they are Open Badges terms. Relying Parties SHALL ignore claims they don't understand.
@@ -287,7 +285,7 @@ This type is a non-qualified EAA, so the requirement for PID, QEAA and PuB-EAA t
 | [Topic 12] | [ARF Annex 2, Topic 12: Attestation Rulebooks](https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/) |
 | [European Digital Identity Regulation] | [Regulation (EU) No 910/2014, as amended by Regulation (EU) 2024/1183](https://eur-lex.europa.eu/eli/reg/2014/910/oj/eng) |
 | [EC TS11] | [EC TS11, Specification of interfaces and formats for the catalogue of attributes and the catalogue of attestations](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md) |
-| [ETSI TS 119 472-1] | ETSI TS 119 472-1, Profiles for Electronic Attestation of Attributes; Part 1: General requirements |
+| [ETSI TS 119 472-1] | [ETSI TS 119 472-1 V1.2.1 (2026-02), Electronic Signatures and Trust Infrastructures (ESI); Profiles for Electronic Attestation of Attributes; Part 1: General requirements](https://www.etsi.org/deliver/etsi_ts/119400_119499/11947201/01.02.01_60/ts_11947201v010201p.pdf) |
 | [Open Badges 3.0] | [1EdTech Open Badges Specification 3.0](https://www.imsglobal.org/spec/ob/v3p0) |
 | [VCT] | [Open Badge SD-JWT VC Type Metadata, v3](https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json) |
 | [SD-JWT VC] | [IETF, SD-JWT-based Verifiable Credentials](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/) |
@@ -312,6 +310,7 @@ Questions to resolve before version 1.0:
 [ARF]: https://eudi.dev/latest/
 [Topic 12]: https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/
 [European Digital Identity Regulation]: https://eur-lex.europa.eu/eli/reg/2014/910/oj/eng
+[ETSI TS 119 472-1]: https://www.etsi.org/deliver/etsi_ts/119400_119499/11947201/01.02.01_60/ts_11947201v010201p.pdf
 [EC TS11]: https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md
 [Open Badges 3.0]: https://www.imsglobal.org/spec/ob/v3p0
 [VCT]: https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json
