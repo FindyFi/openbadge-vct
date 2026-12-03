@@ -1,6 +1,6 @@
 {
-  "vct": "https://openbadge.digicredential.eu/credentials/student-status/v2/StudentStatusVCT.json",
-  "vct#integrity": "sha256-LCNGd4nH8InYuE9Pw3LFC3N75L6sBuH5XkLa8lcGVss=",
+  "vct": "https://openbadge.digicredential.eu/credentials/student-status/3.0.0/StudentStatusVCT.json",
+  "vct#integrity": "sha256-ctiCozvtO+JQcr7DiA3MfTXWIoJ2RP5XHEvLAZM6dQs=",
   "iat": 1792476000,
   "exp": 1819756799,
   "sub": "urn:uuid:5b8e2f14-7c3a-4d9e-b1f6-0a2c4e6d8f13",

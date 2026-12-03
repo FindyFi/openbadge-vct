@@ -1,8 +1,8 @@
 {
   "iss": "https://badges.example.com",
   "iat": 1792108800,
-  "vct": "https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json",
-  "vct#integrity": "sha256-T1j+SLe0gmZD9ExNTRDzOFPg/QcaOJf5XXeewwsbmZA=",
+  "vct": "https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json",
+  "vct#integrity": "sha256-5ly55E6vp4/w/5vp6LGye7SsRKqa28lMllwKGNQxMdM=",
   "status": {
     "status_list": {
       "idx": 4182,
@@ -13,27 +13,27 @@
     "jwk": {
       "kty": "EC",
       "crv": "P-256",
-      "x": "9CrliKocpdDui7PRAc1POPVeTvU-gTK8sGLuHeElZ0E",
-      "y": "694ncnu06p2bRvYK1hwRBcsXmjcLzAOfZ21m_VZZCUA"
+      "x": "JnAvTpkuSmo8rWpmMwp8LuI1eWEw9mLDHk_El6j2nes",
+      "y": "o_ASN4eWu3ImcFs6OoHMlDEFTypMhauofVf3FxUi26Q"
     }
   },
   "_sd": [
-    "480sx3I077hu5ZC2wvFbWYCz05-hCc-HhIlRhgt7exw",
-    "6-q8r1xfX-UYjtq3bIXQehcFYd6hkWkS3t76qcn2Svo",
-    "ELoedTM1GXZK-vzyGcbm-6okBZs1O76Ws58lMSt4X_U",
-    "IY60aASqb2fGxLeRGZRz0htOJVfEM02S2ekFLVJddkw",
-    "Ljj4IBGtfc0MfjC0sy3McwKnWXL5c2kv6qJaC_JC2I0",
-    "O4PTVxZUTapjutUwWIdx8ozCcsM1D-CXHF9zN1YRZP0",
-    "YTF_NG_Kv9E-n-bqru4BRQDOrGqy6T2ci9GLXcvkWzA",
-    "bUYS9YhbyIFLuEZFQ3c-Erp64fSD4hVq9H4HMOgy_7A",
-    "co2xfytpclhkdgvrmKU0X7JKYaBDFHtJvwJ1Qfae2qw",
-    "eJz2yWXUuXIt_QwaZoR_vKCBZ44uzWLO9LTjcZ2Cy5E",
-    "h2Oyma7AgTOtmBgLTprJ_XiImfh0S7uLaEgpXigLcfI",
-    "s7wD5NI4UF381Rg_oFsikoMJ5qB7RL8oDrPsp-EXYro",
-    "v5T1pYxISh9yDTQcslfBpeu6I9eXtMWAfl9bpmklV8I",
-    "veKtyxGhcjEakoESRaeQ1ztBnVRq-RVpNzjVexTXHeY",
-    "wkmAWP974G4RjV1DEUasktBJ_gEe7_AWb4P7UMQfMt8",
-    "xjtHJ6tD5s4BVfdWW86JjHNmCgLaZ6VHhPRQnP5mQvs"
+    "-nMcJ-5j0gTMG94kst0pfOOLISW7s_neq1YtcEOAYQA",
+    "2PFy9Xbo8TVQRnbGbfGDwZHipvjcSUkYn_xsaw6ZUEI",
+    "5vPqAheWg_6FgzZ5hR1VCe7ExBB-m8yV5AqYP0g6zA4",
+    "Aa25XnwCCy29azlRg9zMnv5z0f-a9ikxfAIl54o0hCY",
+    "DVbXew1OsjpF56SsLpjThJxjlCfJVcOH0RFbM-XdxlE",
+    "H-EfhiLRt-d5q-S8po-_DlLzCiWbe3MKIphMy2WV1Qw",
+    "MaGV1lpxrRxM9s_pc9I6ZCeHPvyX4tTgsDYz-fJz-qA",
+    "MwaYr4dupIWo2Bd7qlQLJjFn9rJBgzl_fUbZXzMMhVI",
+    "Wh0HBRD6ZRZ58ed4DRr3ldwC09wMwecReSrUiMCgtlQ",
+    "aq7uQN-h1DotKWbwI103NLl5NJfeCUdJtXRlmBdwt-o",
+    "eMUPaLVqYWG_2qvquqFLj3k2son9xQKaXhhuXp8ynPE",
+    "p586JxRMAdEf55rTd5SlPhBxmBxyMr5pMYHqrjOBnV8",
+    "woCtlaqJr-1g23jySF4GNHhpuBBy-LiE9WEBZpeCdQ0",
+    "wvMCmQhWjrBXwRxUI7x9t0j3QCje1x1VdJr71wJRLj4",
+    "yFEOpiO-emQD1SpwhaWnKJkgM_x7YCvXDPgDuV2_eDE",
+    "yNYj_UO4fxaQt77D1QHnmDi6ZDgJR66HCb_Y6ip94NY"
   ],
   "_sd_alg": "sha-256"
 }

@@ -98,14 +98,14 @@ At least one of `sub` and `identifier` ([section 2.3](#23-optional-attributes)) 
 
 | Data Identifier | Definition | Data type | Example value |
 | --- | --- | --- | --- |
-| `vct` | The attestation type, see [section 3.2](#32-sd-jwt-vc-based-encoding). | URI | `https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json` |
+| `vct` | The attestation type, see [section 3.2](#32-sd-jwt-vc-based-encoding). | URI | `https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json` |
 | `iss` | The issuer. It SHALL be the issuer's Entity Identifier in the federation of [chapter 5](#5-trust-anchors). | URI | `https://badges.example.com` |
 
 ### 2.6 Optional metadata
 
 | Data Identifier | Definition | Data type | Example value |
 | --- | --- | --- | --- |
-| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). It SHOULD be present. | string | `sha256-T1j+SLe0gmZD9ExNTRDzOFPg/QcaOJf5XXeewwsbmZA=` |
+| `vct#integrity` | Integrity hash of the type metadata ([W3C SRI]). It SHOULD be present. | string | `sha256-5ly55E6vp4/w/5vp6LGye7SsRKqa28lMllwKGNQxMdM=` |
 | `cnf` | The public key the attestation is bound to, if the issuer binds it ([chapter 4](#4-attestation-usage)). | JWK | `{"jwk": {"kty": "EC", "crv": "P-256", …}}` |
 | `fed` | The issuer's Entity Identifier in the federation of [chapter 5](#5-trust-anchors). If present, it SHALL equal `iss`. | URI | `https://badges.example.com` |
 | `iat` | When the attestation was issued. | number (seconds since the epoch) | `1792108800` |
@@ -133,10 +133,10 @@ This Rulebook deliberately doesn't require the SD-JWT VC profile of [HAIP] (ARB_
 The Verifiable Credential Type is:
 
 ```text
-https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json
+https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json
 ```
 
-The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-T1j+SLe0gmZD9ExNTRDzOFPg/QcaOJf5XXeewwsbmZA=`.
+The URL is unique by construction (ARB_05), and the [Type Metadata][VCT] it resolves to doesn't change: changes are published as a new version under a new URL. The type metadata's SHA-256 integrity value is `sha256-5ly55E6vp4/w/5vp6LGye7SsRKqa28lMllwKGNQxMdM=`.
 
 Each attribute of chapter 2 is encoded as a top-level claim of the same name. Object and array attributes keep the JSON structure Open Badges gives them, without `type`.
 
@@ -201,8 +201,8 @@ The repository's [example credential](../../../examples/sd-jwt-vc/openbadge-clai
 
 ```json
 {
-  "vct": "https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json",
-  "vct#integrity": "sha256-T1j+SLe0gmZD9ExNTRDzOFPg/QcaOJf5XXeewwsbmZA=",
+  "vct": "https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json",
+  "vct#integrity": "sha256-5ly55E6vp4/w/5vp6LGye7SsRKqa28lMllwKGNQxMdM=",
   "iss": "https://badges.example.com",
   "iat": 1792108800,
   "cnf": { "jwk": { "kty": "EC", "crv": "P-256", "x": "…", "y": "…" } },
@@ -287,7 +287,7 @@ This type is a non-qualified EAA, so the requirement for PID, QEAA and PuB-EAA t
 | [EC TS11] | [EC TS11, Specification of interfaces and formats for the catalogue of attributes and the catalogue of attestations](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md) |
 | [ETSI TS 119 472-1] | [ETSI TS 119 472-1 V1.2.1 (2026-02), Electronic Signatures and Trust Infrastructures (ESI); Profiles for Electronic Attestation of Attributes; Part 1: General requirements](https://www.etsi.org/deliver/etsi_ts/119400_119499/11947201/01.02.01_60/ts_11947201v010201p.pdf) |
 | [Open Badges 3.0] | [1EdTech Open Badges Specification 3.0](https://www.imsglobal.org/spec/ob/v3p0) |
-| [VCT] | [Open Badge SD-JWT VC Type Metadata, v3](https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json) |
+| [VCT] | [Open Badge SD-JWT VC Type Metadata, 4.0.0](https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json) |
 | [SD-JWT VC] | [IETF, SD-JWT-based Verifiable Credentials](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/) |
 | [HAIP] | [OpenID4VC High Assurance Interoperability Profile 1.0](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html) |
 | [OpenID4VCI] | [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) |
@@ -313,7 +313,7 @@ Questions to resolve before version 1.0:
 [ETSI TS 119 472-1]: https://www.etsi.org/deliver/etsi_ts/119400_119499/11947201/01.02.01_60/ts_11947201v010201p.pdf
 [EC TS11]: https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md
 [Open Badges 3.0]: https://www.imsglobal.org/spec/ob/v3p0
-[VCT]: https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json
+[VCT]: https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json
 [SD-JWT VC]: https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/
 [HAIP]: https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html
 [OpenID4VCI]: https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html

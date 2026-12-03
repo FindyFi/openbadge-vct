@@ -3,10 +3,10 @@
 This repository publishes SD-JWT VC Type Metadata for issuing [Open Badges 3.0](https://www.imsglobal.org/spec/ob/v3p0) credentials as [IETF SD-JWT VCs](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/) (`dc+sd-jwt`). With it you can issue a badge to EUDI and other OpenID4VC wallets that don't process JSON-LD. Any issuer can use this `vct`:
 
 ```text
-https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json
+https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json
 ```
 
-Wallets fetch the type metadata from that URL. It gives the credential's name and colours, labels for the claims in English, Finnish, German, Spanish, French, Dutch and Swedish, and an [SVG card template](#card-template). It replaces [v1 and v2](#versions), which stay valid for credentials already issued.
+Wallets fetch the type metadata from that URL. It gives the credential's name and colours, labels for the claims in English, Finnish, German, Spanish, French, Dutch and Swedish, and an [SVG card template](#card-template). It replaces [v1, v2 and v3](#versions), which stay valid for credentials already issued.
 
 The repository also publishes a separate type for a [student status](#student-status): proof that someone is enrolled at an educational institution.
 
@@ -77,8 +77,8 @@ All of the example files are in [`examples/`](examples/). The badge, written as 
 
 ```json
 {
-  "vct": "https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json",
-  "vct#integrity": "sha256-T1j+SLe0gmZD9ExNTRDzOFPg/QcaOJf5XXeewwsbmZA=",
+  "vct": "https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json",
+  "vct#integrity": "sha256-5ly55E6vp4/w/5vp6LGye7SsRKqa28lMllwKGNQxMdM=",
   "jti": "urn:uuid:7c1d4e2a-9f3b-4a6c-8e5d-2b7f0a913c48",
   "status": {
     "status_list": { "idx": 4182, "uri": "https://badges.example.com/status/1" }
@@ -143,15 +143,15 @@ The JWT payload ([`openbadge-payload.json`](examples/sd-jwt-vc/openbadge-payload
 {
   "iss": "https://badges.example.com",
   "iat": 1792108800,
-  "vct": "https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json",
-  "vct#integrity": "sha256-T1j+SLe0gmZD9ExNTRDzOFPg/QcaOJf5XXeewwsbmZA=",
+  "vct": "https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json",
+  "vct#integrity": "sha256-5ly55E6vp4/w/5vp6LGye7SsRKqa28lMllwKGNQxMdM=",
   "status": {
     "status_list": { "idx": 4182, "uri": "https://badges.example.com/status/1" }
   },
   "cnf": {
     "jwk": { "kty": "EC", "crv": "P-256", "x": "…", "y": "…" }
   },
-  "_sd": ["480sx3I077hu…", "6-q8r1xfX-UY…", "…"],
+  "_sd": ["-nMcJ-5j0gTM…", "2PFy9Xbo8TVQ…", "…"],
   "_sd_alg": "sha-256"
 }
 ```
@@ -159,13 +159,13 @@ The JWT payload ([`openbadge-payload.json`](examples/sd-jwt-vc/openbadge-payload
 Each disclosure ([`openbadge-disclosures.json`](examples/sd-jwt-vc/openbadge-disclosures.json)) is a base64url-encoded `[salt, name, value]` array:
 
 ```json
-["GdQd_5chtKLhq8O6mxn4FA", "achievement", { "id": "urn:uuid:a4e6c2b8-…", "achievementType": "BachelorDegree", … }]
+["fBOxyfLnT5eCZdGMsxRDdA", "achievement", { "id": "urn:uuid:a4e6c2b8-…", "achievementType": "BachelorDegree", … }]
 ```
 
 The issued credential, [`openbadge.sd-jwt`](examples/sd-jwt-vc/openbadge.sd-jwt), is the signed JWT followed by the disclosures, each one after a `~`:
 
 ```text
-eyJhbGciOiJFUzI1NiIsInR5cCI6ImRjK3NkLWp3dCIsImtpZCI6ImJhZGdlLXNpZ25pbmcta2V5LTEifQ.eyJpc3Mi…~WyJobkV3X3Y1…~…~
+eyJhbGciOiJFUzI1NiIsInR5cCI6ImRjK3NkLWp3dCIsImtpZCI6ImJhZGdlLXNpZ25pbmcta2V5LTEifQ.eyJpc3Mi…~WyJkeGNTTnVv…~…~
 ```
 
 You can paste it into [sdjwt.info](https://www.sdjwt.info/) to decode it.
@@ -195,8 +195,8 @@ Advertise the credential in `/.well-known/openid-credential-issuer` with a `dc+s
 "credential_configurations_supported": {
   "OpenBadge_dc+sd-jwt": {
     "format": "dc+sd-jwt",
-    "vct": "https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json",
-    "vct#integrity": "sha256-T1j+SLe0gmZD9ExNTRDzOFPg/QcaOJf5XXeewwsbmZA=",
+    "vct": "https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json",
+    "vct#integrity": "sha256-5ly55E6vp4/w/5vp6LGye7SsRKqa28lMllwKGNQxMdM=",
     "scope": "OpenBadge",
     "cryptographic_binding_methods_supported": ["jwk"],
     "credential_signing_alg_values_supported": ["ES256"],
@@ -227,7 +227,7 @@ Verifiers can ask for a badge over [OpenID4VP](https://openid.net/specs/openid-4
       "id": "badge",
       "format": "dc+sd-jwt",
       "meta": {
-        "vct_values": ["https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json"]
+        "vct_values": ["https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json"]
       },
       "claims": [
         { "path": ["achievement", "name"] },
@@ -245,7 +245,7 @@ Verifiers can ask for a badge over [OpenID4VP](https://openid.net/specs/openid-4
 A student status says that the holder is enrolled as a student at an educational institution, according to the issuer's study records. The issuer can be the institution itself or a service that reads a study register. It is a type of its own, not an Open Badge, with flat claims in the style of the [EU PID](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog), so a verifier such as a shop giving a student discount can ask for exactly what it needs:
 
 ```text
-https://openbadge.digicredential.eu/credentials/student-status/v2/StudentStatusVCT.json
+https://openbadge.digicredential.eu/credentials/student-status/3.0.0/StudentStatusVCT.json
 ```
 
 The type metadata gives the name and description in the same seven languages, labels for every claim, hot pink and navy colours, and a [card template](templates/svg/StudentStatus_v1.svg). The `sd` column is the type metadata's `sd`: `allowed` claims can be selectively disclosed, `never` claims are always shown. A verifier can then check that the holder is enrolled at bachelor's level until August 2027 without learning who they are or where they study.
@@ -295,14 +295,18 @@ python3 scripts/generate_examples.py
 
 ## Versions
 
-A published version doesn't change. Changes are published as a new version under a new URL, and CI checks that each released version (git tag `v1`, `v2`, … for the Open Badge, `student-status-v1`, … for the student status) is unchanged.
+Versions follow [Semantic Versioning](https://semver.org/) from Open Badge 4.0.0 and Student status 3.0.0 on: a change that existing credentials or wallets can't handle raises the major version, a new optional claim or label the minor version, and a fix to a text the patch version. Earlier versions are numbered v1, v2, v3.
+
+A published version doesn't change. Changes are published as a new version under a new URL, and CI checks that each released version (git tag `v4.0.0`, … for the Open Badge, `student-status-v3.0.0`, … for the student status; `v1`, `student-status-v1`, … for the earlier ones) is unchanged.
 
 | Version | `vct` | Changes |
 | --- | --- | --- |
+| 4.0.0 | `https://openbadge.digicredential.eu/credentials/4.0.0/OpenBadgeVCT.json` | The same as v3, under a SemVer URL. |
 | v3 | `https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json` | The holder's full name is `name`, and the credential's name, description and image are `credentialName`, `credentialDescription` and `credentialImage`. New `issuer` and `source` claims. The card shows `source.name` and no badge image. `achievement` is mandatory. Served as `application/json`. |
 | v2 | `https://openbadge.digicredential.eu/credentials/v2/OpenBadgeVCT` | Labels for `identifier`, `identifier[].identityHash`, `given_name` and `family_name`. Otherwise the same as v1, including the card template. |
 | v1 | `https://openbadge.digicredential.eu/credentials/v1/OpenBadgeVCT` | First version. Still valid for credentials issued with it. |
+| Student status 3.0.0 | `https://openbadge.digicredential.eu/credentials/student-status/3.0.0/StudentStatusVCT.json` | The same as Student status v2, under a SemVer URL. |
 | Student status v2 | `https://openbadge.digicredential.eu/credentials/student-status/v2/StudentStatusVCT.json` | For any issuer: the descriptions don't name a national register, and the `institution_id` label doesn't say OID. Served as `application/json`. Otherwise the same as v1, including the card template. |
 | Student status v1 | `https://openbadge.digicredential.eu/credentials/student-status/v1/StudentStatusVCT` | First version. |
 
-Issue new Open Badges with v3 and new student statuses with Student status v2.
+Issue new Open Badges with 4.0.0 and new student statuses with Student status 3.0.0.
