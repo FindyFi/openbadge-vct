@@ -1,15 +1,14 @@
 {
   "iss": "https://badges.example.com",
   "iat": 1792476000,
-  "vct": "https://openbadge.digicredential.eu/credentials/student-status/3.0.0/StudentStatusVCT.json",
-  "vct#integrity": "sha256-ctiCozvtO+JQcr7DiA3MfTXWIoJ2RP5XHEvLAZM6dQs=",
+  "vct": "https://openbadge.digicredential.eu/credentials/student-status/3.1.0/StudentStatusVCT.json",
+  "vct#integrity": "sha256-4bSFE0xuUgu9VUmGhtWvMA7U6anY/hjRuD3XYDF6Kns=",
   "exp": 1819756799,
   "enrolment_status": "enrolled",
   "education_level": "6",
   "education_level_name": "Bachelor's or equivalent level",
   "education_type": "higher_education",
   "education_type_name": "Higher education",
-  "start_date": "2024-09-01",
   "expiry_date": "2027-08-31",
   "issuance_date": "2026-10-20",
   "issuing_country": "FI",
@@ -17,19 +16,20 @@
     "jwk": {
       "kty": "EC",
       "crv": "P-256",
-      "x": "lh-eXkc-uh9fEe4wdYMm-u41ViS93oNgNQmqmqGpiH4",
-      "y": "_FVlJ8Du6ty_ggxRz23alU81Ga_98UKxfQtEYrowDyQ"
+      "x": "bzcfhyEbZ83kCrqLMwe7ztfwbB8OCeZuxNOSz6UGPxk",
+      "y": "zPKdtnaNma_vNHiDER4CVr_kSJs9pjCdEF4RFHNebtQ"
     }
   },
   "_sd": [
-    "6D0QBPn9tMT_RVZOtFDsCOna1nUDoT_nS9d3xJ82by4",
-    "DpRBOSHsM0lrP0hPSPfVjBqMP_DP4LOLKgFwfWm-rQw",
-    "FQhFFj2UW884lqM8c-k1jcsrsIwaQqNkqQ7ALVcbVZo",
-    "UOoizMI26NIsFAZKFq0uKJjl9yTWl2kWfoLTXwsQ2iM",
-    "dwd1LTzu8aJMDqIIlSsEoSbCEHKgwL7zwX-_pwseXUw",
-    "gOwwbdM1lo-Fs1tvJ8RQoFrKyd6Da0hE_tASbJD-u30",
-    "jxXOSjG6_gCEl62Z5kH02JCjaNN2Hz4wLlp_bZGvhxM",
-    "tpWI6y4n1BkvQQaXWub0UkdO-U-hqK2PxtFuoDWFXeI"
+    "1RPU9c4A2AJwxwUYTAQAYpqimEKUn3DjhMHqQYrTMCc",
+    "24ZTHzFbPQo3PHDC1EYTsQJqPFAV4CvWnbfxcFQIfK4",
+    "9RA6yhSSDGjyGridvvmdT8sJyG1YcapHVTWa-FidXiw",
+    "I2t9cZMwpsUGVUtUl98SEO7F6fwuCXsEALX57AuSVaI",
+    "O7-jUJXv0FKoVB0VGsO9SqLBpW9fX7fNqCHQAD3bLGo",
+    "Xv7BQM2puScbfQ_EIYblTp9nKUJteZwS8t0rPtIEPmM",
+    "_wEJMCBYcOMLy2nTJmTn87FfivaGWYTUTOzKYqNIrvc",
+    "doLPEaM5WQvFrJTYlQJGiqvmsxbHU8G8WKkt7_1YU-I",
+    "u1iv_MkHp1al6ApBCj0-Ktg-5VfiPy3VLuDedeBbHqQ"
   ],
   "_sd_alg": "sha-256"
 }

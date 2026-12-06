@@ -1,74 +1,83 @@
 [
   {
-    "digest": "FQhFFj2UW884lqM8c-k1jcsrsIwaQqNkqQ7ALVcbVZo",
-    "disclosure": "WyJZT0k4WXpvRWx2M3RDNXpXajlSbDVRIiwic3ViIiwidXJuOnV1aWQ6NWI4ZTJmMTQtN2MzYS00ZDllLWIxZjYtMGEyYzRlNmQ4ZjEzIl0",
+    "digest": "I2t9cZMwpsUGVUtUl98SEO7F6fwuCXsEALX57AuSVaI",
+    "disclosure": "WyJuZ0JsejBRMjR5TktLX25iQ05ua3ZRIiwic3ViIiwidXJuOnV1aWQ6NWI4ZTJmMTQtN2MzYS00ZDllLWIxZjYtMGEyYzRlNmQ4ZjEzIl0",
     "contents": [
-      "YOI8YzoElv3tC5zWj9Rl5Q",
+      "ngBlz0Q24yNKK_nbCNnkvQ",
       "sub",
       "urn:uuid:5b8e2f14-7c3a-4d9e-b1f6-0a2c4e6d8f13"
     ]
   },
   {
-    "digest": "tpWI6y4n1BkvQQaXWub0UkdO-U-hqK2PxtFuoDWFXeI",
-    "disclosure": "WyJtMFlxZ2Q1WXlaTWVIR0NqRGg3VW13IiwiZ2l2ZW5fbmFtZSIsIkFsZXhhbmRyYSBNYXJpYSJd",
+    "digest": "1RPU9c4A2AJwxwUYTAQAYpqimEKUn3DjhMHqQYrTMCc",
+    "disclosure": "WyJES3JYY3YzQkxncTc5Qk5jdnhiX25RIiwiZ2l2ZW5fbmFtZSIsIkFsZXhhbmRyYSBNYXJpYSJd",
     "contents": [
-      "m0Yqgd5YyZMeHGCjDh7Umw",
+      "DKrXcv3BLgq79BNcvxb_nQ",
       "given_name",
       "Alexandra Maria"
     ]
   },
   {
-    "digest": "DpRBOSHsM0lrP0hPSPfVjBqMP_DP4LOLKgFwfWm-rQw",
-    "disclosure": "WyJldlZQWjdmUjk5Vnhub1dNQXVGcUdRIiwiZmFtaWx5X25hbWUiLCJFeGFtcGxlIl0",
+    "digest": "O7-jUJXv0FKoVB0VGsO9SqLBpW9fX7fNqCHQAD3bLGo",
+    "disclosure": "WyJrMjhmb2RfMEMwN0xiaVhOajhFZExnIiwiZmFtaWx5X25hbWUiLCJFeGFtcGxlIl0",
     "contents": [
-      "evVPZ7fR99VxnoWMAuFqGQ",
+      "k28fod_0C07LbiXNj8EdLg",
       "family_name",
       "Example"
     ]
   },
   {
-    "digest": "jxXOSjG6_gCEl62Z5kH02JCjaNN2Hz4wLlp_bZGvhxM",
-    "disclosure": "WyJhZ2lIRVNTS3c4VDBxRzlyMHZnelpRIiwiYmlydGhkYXRlIiwiMjAwNC0wMy0xNCJd",
+    "digest": "_wEJMCBYcOMLy2nTJmTn87FfivaGWYTUTOzKYqNIrvc",
+    "disclosure": "WyJWSkpiMEFyN0kxTTJaYUhBUnpXV0pnIiwiYmlydGhkYXRlIiwiMjAwNC0wMy0xNCJd",
     "contents": [
-      "agiHESSKw8T0qG9r0vgzZQ",
+      "VJJb0Ar7I1M2ZaHARzWWJg",
       "birthdate",
       "2004-03-14"
     ]
   },
   {
-    "digest": "dwd1LTzu8aJMDqIIlSsEoSbCEHKgwL7zwX-_pwseXUw",
-    "disclosure": "WyJFYzJGaGJlWmpac3V4eDdSVG1GR2RBIiwiaW5zdGl0dXRpb25fbmFtZSIsIkV4YW1wbGUgVW5pdmVyc2l0eSJd",
+    "digest": "doLPEaM5WQvFrJTYlQJGiqvmsxbHU8G8WKkt7_1YU-I",
+    "disclosure": "WyJGa3VpM1VmcXZDM24zSDREdURuU3dRIiwiaW5zdGl0dXRpb25fbmFtZSIsIkV4YW1wbGUgVW5pdmVyc2l0eSJd",
     "contents": [
-      "Ec2FhbeZjZsuxx7RTmFGdA",
+      "Fkui3UfqvC3n3H4DuDnSwQ",
       "institution_name",
       "Example University"
     ]
   },
   {
-    "digest": "UOoizMI26NIsFAZKFq0uKJjl9yTWl2kWfoLTXwsQ2iM",
-    "disclosure": "WyJqZHo4SnBLcHhIWDZfa25FVlBwNmxRIiwiaW5zdGl0dXRpb25faWQiLCJodHRwczovL3VuaXZlcnNpdHkuZXhhbXBsZS5jb20iXQ",
+    "digest": "Xv7BQM2puScbfQ_EIYblTp9nKUJteZwS8t0rPtIEPmM",
+    "disclosure": "WyJGTG9pc1lTV2QzU1cwWkJvM2k5TFhBIiwiaW5zdGl0dXRpb25faWQiLCJodHRwczovL3VuaXZlcnNpdHkuZXhhbXBsZS5jb20iXQ",
     "contents": [
-      "jdz8JpKpxHX6_knEVPp6lQ",
+      "FLoisYSWd3SW0ZBo3i9LXA",
       "institution_id",
       "https://university.example.com"
     ]
   },
   {
-    "digest": "6D0QBPn9tMT_RVZOtFDsCOna1nUDoT_nS9d3xJ82by4",
-    "disclosure": "WyIxSmI2WjdqUFlBS3RVaGE0aHBQQktnIiwiaW5zdGl0dXRpb25fY29kZSIsIjAwMDQyIl0",
+    "digest": "24ZTHzFbPQo3PHDC1EYTsQJqPFAV4CvWnbfxcFQIfK4",
+    "disclosure": "WyJCRnB3MFpHdDZxV0JtWlltb2dsVTdnIiwiaW5zdGl0dXRpb25fY29kZSIsIjAwMDQyIl0",
     "contents": [
-      "1Jb6Z7jPYAKtUha4hpPBKg",
+      "BFpw0ZGt6qWBmZYmoglU7g",
       "institution_code",
       "00042"
     ]
   },
   {
-    "digest": "gOwwbdM1lo-Fs1tvJ8RQoFrKyd6Da0hE_tASbJD-u30",
-    "disclosure": "WyJpaURrZVV0akV5TEdxenFWa1FMSXBBIiwicHJvZ3JhbW1lIiwiQmFjaGVsb3Igb2YgU2NpZW5jZSBpbiBDb21wdXRlciBTY2llbmNlIl0",
+    "digest": "9RA6yhSSDGjyGridvvmdT8sJyG1YcapHVTWa-FidXiw",
+    "disclosure": "WyJkUHVwaGpwRTdBUlNob3I1N2RibHpnIiwicHJvZ3JhbW1lIiwiQmFjaGVsb3Igb2YgU2NpZW5jZSBpbiBDb21wdXRlciBTY2llbmNlIl0",
     "contents": [
-      "iiDkeUtjEyLGqzqVkQLIpA",
+      "dPuphjpE7ARShor57dblzg",
       "programme",
       "Bachelor of Science in Computer Science"
+    ]
+  },
+  {
+    "digest": "u1iv_MkHp1al6ApBCj0-Ktg-5VfiPy3VLuDedeBbHqQ",
+    "disclosure": "WyJfOU1pLUdWWEUwTmVzckZySTR6S293Iiwic3RhcnRfZGF0ZSIsIjIwMjQtMDktMDEiXQ",
+    "contents": [
+      "_9Mi-GVXE0NesrFrI4zKow",
+      "start_date",
+      "2024-09-01"
     ]
   }
 ]

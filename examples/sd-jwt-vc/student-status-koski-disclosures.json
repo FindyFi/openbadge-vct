@@ -1,74 +1,83 @@
 [
   {
-    "digest": "a1yhlKrTXb2oSrhod5CDMeyKSxCuRxCCImD7A4KlzwE",
-    "disclosure": "WyJkamoyWjdHVXBBYjdqVFdycW1nSTNnIiwic3ViIiwidXJuOm9pZDoxLjIuMjQ2LjU2Mi4yNC4wMDAwMDAwMDAwMSJd",
+    "digest": "TbM-scedHPQAntnYG3cWLaahi9l3Wkh7qyATIZx_gnU",
+    "disclosure": "WyI2VTlrTWlxeEpVdjNnMUdLNmVYdG13Iiwic3ViIiwidXJuOm9pZDoxLjIuMjQ2LjU2Mi4yNC4wMDAwMDAwMDAwMSJd",
     "contents": [
-      "djj2Z7GUpAb7jTWrqmgI3g",
+      "6U9kMiqxJUv3g1GK6eXtmw",
       "sub",
       "urn:oid:1.2.246.562.24.00000000001"
     ]
   },
   {
-    "digest": "e3hG-ooie1XRCRLyUDeBrWfyTWvSdSYwo-VE0BN5uTU",
-    "disclosure": "WyJuOXhKMkZPMURpS0JpdHR1QTFuNDBBIiwiZ2l2ZW5fbmFtZSIsIlRlc3RpIE1hdHRpIl0",
+    "digest": "AAS2237Zvpeb22g_jsPPEeQOLn-31W9M3eaTU112gKE",
+    "disclosure": "WyJyY1ZfaFc3NkN5ZFR0NXdJZ2QtdjJnIiwiZ2l2ZW5fbmFtZSIsIlRlc3RpIE1hdHRpIl0",
     "contents": [
-      "n9xJ2FO1DiKBittuA1n40A",
+      "rcV_hW76CydTt5wIgd-v2g",
       "given_name",
       "Testi Matti"
     ]
   },
   {
-    "digest": "L_5U9BypHj82ga1JxwNyqyHRhcq9h_8mkXBMbouD7cU",
-    "disclosure": "WyJQZllsNlRnWDQzU19BSnVMXzhKMjRBIiwiZmFtaWx5X25hbWUiLCJPcGlza2VsaWphIl0",
+    "digest": "sdte0x6LAXsVA9HaaiMWcQkNWQslv_Os8uOH2qQ_6OM",
+    "disclosure": "WyJlZlowYXZNUXcxTFhTb2p6Um1hM1p3IiwiZmFtaWx5X25hbWUiLCJPcGlza2VsaWphIl0",
     "contents": [
-      "PfYl6TgX43S_AJuL_8J24A",
+      "efZ0avMQw1LXSojzRma3Zw",
       "family_name",
       "Opiskelija"
     ]
   },
   {
-    "digest": "4o2tT6K1ZYdOQvOMV-6HsaD4eIfcx3nmkRDtL3MNY4Y",
-    "disclosure": "WyJ2SnhKM1U2UmkyRzJYZFgxc2lDWm1nIiwiYmlydGhkYXRlIiwiMjAwOC0wMy0xNCJd",
+    "digest": "VSTpcYVxZg_mxXkTyTX8t3hQ192jcusma7JwZ8RyfPE",
+    "disclosure": "WyJwTXdsMUFVRU1UOVpYdjEyQVQteGZRIiwiYmlydGhkYXRlIiwiMjAwOC0wMy0xNCJd",
     "contents": [
-      "vJxJ3U6Ri2G2XdX1siCZmg",
+      "pMwl1AUEMT9ZXv12AT-xfQ",
       "birthdate",
       "2008-03-14"
     ]
   },
   {
-    "digest": "fMLCPbQ4HkFsySRkkFzLaUyFJ0GZ98WkGEVxMU6_yS8",
-    "disclosure": "WyJBMUVlaXc2WjhqQkJUWnJQTUV0SC1BIiwiaW5zdGl0dXRpb25fbmFtZSIsIkVzaW1lcmtraWx1a2lvIl0",
+    "digest": "jd2kHUfVzGTXesHfpYCj60_EgwVi4oXFCZ8J3t8jCAQ",
+    "disclosure": "WyJ5X0VYbE9BVmx4bUpSZGtHZnFWbXFBIiwiaW5zdGl0dXRpb25fbmFtZSIsIkVzaW1lcmtraWx1a2lvIl0",
     "contents": [
-      "A1Eeiw6Z8jBBTZrPMEtH-A",
+      "y_EXlOAVlxmJRdkGfqVmqA",
       "institution_name",
       "Esimerkkilukio"
     ]
   },
   {
-    "digest": "daKVRBUP7vIjVjAaubB5UuzpZpnyuGpe7mZswXvKtms",
-    "disclosure": "WyJFeGlwX2d0MkFUNUlDTEIwRWF5LUlnIiwiaW5zdGl0dXRpb25faWQiLCJ1cm46b2lkOjEuMi4yNDYuNTYyLjEwLjAwMDAwMDAwMDAyIl0",
+    "digest": "FOAyaoTSQqWZE5Ni--4BvQujQnQU8bT3ou07sowKNgQ",
+    "disclosure": "WyJQdXZxRFN4QnFGdnFSUkhXT2txX29nIiwiaW5zdGl0dXRpb25faWQiLCJ1cm46b2lkOjEuMi4yNDYuNTYyLjEwLjAwMDAwMDAwMDAyIl0",
     "contents": [
-      "Exip_gt2AT5ICLB0Eay-Ig",
+      "PuvqDSxBqFvqRRHWOkq_og",
       "institution_id",
       "urn:oid:1.2.246.562.10.00000000002"
     ]
   },
   {
-    "digest": "5Sxih2NlxVedUU1h6LsqekytEXA0n44rd19AL8DsFVE",
-    "disclosure": "WyJURElxTXVjX3RTb012YXVJb0JjcTRnIiwiaW5zdGl0dXRpb25fY29kZSIsIjAwMDAwIl0",
+    "digest": "1w-Nsn0ccys0u92G_W58yxuEzOuTlm8kgIdfjYidqCQ",
+    "disclosure": "WyJQTklsSjY4M2t6Q0wyNFFuazdBV0lnIiwiaW5zdGl0dXRpb25fY29kZSIsIjAwMDAwIl0",
     "contents": [
-      "TDIqMuc_tSoMvauIoBcq4g",
+      "PNIlJ683kzCL24Qnk7AWIg",
       "institution_code",
       "00000"
     ]
   },
   {
-    "digest": "Z7GZFiFSklBf_bbPC5jhQ-wSkU3fZokCkzRYd0s79-8",
-    "disclosure": "WyJtU2Nnay1BWFVvWkNpdXB1bGhSbWFBIiwicHJvZ3JhbW1lIiwiTHVraW9uIG9wcGltw6TDpHLDpCJd",
+    "digest": "1bfUMtIUS9_DVDpAjP-kvYUnUc8uLfpMnMDXqalPZ1M",
+    "disclosure": "WyJ4TVhsc1RJazBIRU5YaDNnMmtNR1FRIiwicHJvZ3JhbW1lIiwiTHVraW9uIG9wcGltw6TDpHLDpCJd",
     "contents": [
-      "mScgk-AXUoZCiupulhRmaA",
+      "xMXlsTIk0HENXh3g2kMGQQ",
       "programme",
       "Lukion oppimäärä"
+    ]
+  },
+  {
+    "digest": "iCBP2TCjfhJgFU3emkVVihsjZ3sk-nEUx8ZcX38AYtY",
+    "disclosure": "WyJRcEhFMWpTYlo2MXE4ZjktY2pDa2ZnIiwic3RhcnRfZGF0ZSIsIjIwMjQtMDgtMDgiXQ",
+    "contents": [
+      "QpHE1jSbZ61q8f9-cjCkfg",
+      "start_date",
+      "2024-08-08"
     ]
   }
 ]
