@@ -1,54 +1,54 @@
 [
   {
-    "digest": "ZE8vILEs7rxtoFMBOPLKR649LFmsuxCeyZoIGNKKUNs",
-    "disclosure": "WyI3eVdaeS1GWVI0bUFIZ3F3OUdsbEJ3IiwianRpIiwidXJuOnV1aWQ6N2MxZDRlMmEtOWYzYi00YTZjLThlNWQtMmI3ZjBhOTEzYzQ4Il0",
+    "digest": "Qndwsb-_v6a5lppBj8cSFbTLdp9fst7fNFFAf2ioWR0",
+    "disclosure": "WyJXY0I0MWhwWmNFeVJvMmxaVk9RQjhBIiwianRpIiwidXJuOnV1aWQ6N2MxZDRlMmEtOWYzYi00YTZjLThlNWQtMmI3ZjBhOTEzYzQ4Il0",
     "contents": [
-      "7yWZy-FYR4mAHgqw9GllBw",
+      "WcB41hpZcEyRo2lZVOQB8A",
       "jti",
       "urn:uuid:7c1d4e2a-9f3b-4a6c-8e5d-2b7f0a913c48"
     ]
   },
   {
-    "digest": "dVPLjOWybn4RRuUHYDdAvArygBpV7A1TqVE7gs9UEXA",
-    "disclosure": "WyJsRHpqVzRMRWNMWjczX2hTXzU3OURRIiwic3ViIiwidXJuOnV1aWQ6M2Y5YTJjN2UtNWIxZC00ZThmLWE2YzQtMGQyZTdiOWYxYTM1Il0",
+    "digest": "EPXnFNt4m0ihmE60Rvv-CZMfj20nDvfY-1VvCNUN14M",
+    "disclosure": "WyJIUW9RUVl5NnFZWUVjck1QSGhpYnh3Iiwic3ViIiwidXJuOnV1aWQ6M2Y5YTJjN2UtNWIxZC00ZThmLWE2YzQtMGQyZTdiOWYxYTM1Il0",
     "contents": [
-      "lDzjW4LEcLZ73_hS_579DQ",
+      "HQoQQYy6qYYEcrMPHhibxw",
       "sub",
       "urn:uuid:3f9a2c7e-5b1d-4e8f-a6c4-0d2e7b9f1a35"
     ]
   },
   {
-    "digest": "NfZD9RIoyZbbci1f-5j7Vv39brIOIx8mrzcE6RZ3_kM",
-    "disclosure": "WyJKNzlQNEZGOS1ySHNHVUdNcHIxM1hBIiwibmFtZSIsIkFsZXhhbmRyYSBNYXJpYSBFeGFtcGxlIl0",
+    "digest": "SUjTM9vQjdLP274sOBKKXIdou3xaf7bjnVSqEDpr1Nw",
+    "disclosure": "WyJ2blAxLW4wZ3phaWo3TEpJTXFYREV3IiwibmFtZSIsIkFsZXhhbmRyYSBNYXJpYSBFeGFtcGxlIl0",
     "contents": [
-      "J79P4FF9-rHsGUGMpr13XA",
+      "vnP1-n0gzaij7LJIMqXDEw",
       "name",
       "Alexandra Maria Example"
     ]
   },
   {
-    "digest": "-DmbO4q2t2BRlj0MbuA92u4fbYfBeTRaZ7vICunAkn4",
-    "disclosure": "WyJNalBGQWgyd0p4Qkpid0VYdnl0WGR3IiwiZ2l2ZW5fbmFtZSIsIkFsZXhhbmRyYSBNYXJpYSJd",
+    "digest": "uaxXTsapDH5LC6TBWz6OM7Z3VC_MeRjKoaTNhTcFt0E",
+    "disclosure": "WyJMZzZZUFZsY3Z4UUVIS0l0cWRwVFh3IiwiZ2l2ZW5fbmFtZSIsIkFsZXhhbmRyYSBNYXJpYSJd",
     "contents": [
-      "MjPFAh2wJxBJbwEXvytXdw",
+      "Lg6YPVlcvxQEHKItqdpTXw",
       "given_name",
       "Alexandra Maria"
     ]
   },
   {
-    "digest": "mO3a_1mtQUdh9ysnByJrmnUGEm0TsuOjJ8DKrHRIa8M",
-    "disclosure": "WyJ1REhCX3hGZHVZa081SDAtenRSS3B3IiwiZmFtaWx5X25hbWUiLCJFeGFtcGxlIl0",
+    "digest": "5vnZD1OxNV8-iVwellq890uEYW71bPSulfYzLWGXo_E",
+    "disclosure": "WyJUMWlaV3Q1QXI3cElBSU5ybWFvUFVnIiwiZmFtaWx5X25hbWUiLCJFeGFtcGxlIl0",
     "contents": [
-      "uDHB_xFduYkO5H0-ztRKpw",
+      "T1iZWt5Ar7pIAINrmaoPUg",
       "family_name",
       "Example"
     ]
   },
   {
-    "digest": "PeYzXqRNI3uWNKAvq_sm_cysEb71IxVu2PejLpACH3g",
-    "disclosure": "WyJHLWx1eFFtVnBWbjZQUGUxSFRuakl3IiwiaWRlbnRpZmllciIsW3siaGFzaGVkIjpmYWxzZSwiaWRlbnRpdHlUeXBlIjoibmFtZSIsImlkZW50aXR5SGFzaCI6IkFsZXhhbmRyYSBNYXJpYSBFeGFtcGxlIn1dXQ",
+    "digest": "5tR4WHJTZWLNoCm2KBDmfXoE2hDW2oyGPdvlIvGQIJo",
+    "disclosure": "WyJVZDNXTjJycFhocTY0YnFUMXZ5Tkx3IiwiaWRlbnRpZmllciIsW3siaGFzaGVkIjpmYWxzZSwiaWRlbnRpdHlUeXBlIjoibmFtZSIsImlkZW50aXR5SGFzaCI6IkFsZXhhbmRyYSBNYXJpYSBFeGFtcGxlIn1dXQ",
     "contents": [
-      "G-luxQmVpVn6PPe1HTnjIw",
+      "Ud3WN2rpXhq64bqT1vyNLw",
       "identifier",
       [
         {
@@ -60,28 +60,28 @@
     ]
   },
   {
-    "digest": "ug6pqpX9MxnJXyZczzalAMzG5b-IvBxpKO2MmZqcR0M",
-    "disclosure": "WyJLRGNzTkloa09VWG5KM1dhNHktSUp3IiwiY3JlZGVudGlhbE5hbWUiLCJCYWNoZWxvciBvZiBTY2llbmNlLCBFeGFtcGxlIFVuaXZlcnNpdHkiXQ",
+    "digest": "sDdeDILXYyQZZE3rgx-gfqIwinCYrAir52dt5PedKbo",
+    "disclosure": "WyIxaEJxc0pZbFlRM2NyVTh3SHliUVR3IiwiY3JlZGVudGlhbE5hbWUiLCJCYWNoZWxvciBvZiBTY2llbmNlLCBFeGFtcGxlIFVuaXZlcnNpdHkiXQ",
     "contents": [
-      "KDcsNIhkOUXnJ3Wa4y-IJw",
+      "1hBqsJYlYQ3crU8wHybQTw",
       "credentialName",
       "Bachelor of Science, Example University"
     ]
   },
   {
-    "digest": "XLLH6tbdpD6MzTtoQ9SG7rsDxcWoERGvjW9qrxplehs",
-    "disclosure": "WyJ0QmZFRjFtcUx6alBiSFhPVGFvVHRRIiwiY3JlZGVudGlhbERlc2NyaXB0aW9uIiwiQmFjaGVsb3IncyBkZWdyZWUgaW4gY29tcHV0ZXIgc2NpZW5jZSBmcm9tIEV4YW1wbGUgVW5pdmVyc2l0eS4iXQ",
+    "digest": "aYCsgiBo0iiHc0mBjgRZ72iUQyxNQQgHAhy4oB6oN6w",
+    "disclosure": "WyJGdzlxbFViMEVOT0tXYV81SGZYbGl3IiwiY3JlZGVudGlhbERlc2NyaXB0aW9uIiwiQmFjaGVsb3IncyBkZWdyZWUgaW4gY29tcHV0ZXIgc2NpZW5jZSBmcm9tIEV4YW1wbGUgVW5pdmVyc2l0eS4iXQ",
     "contents": [
-      "tBfEF1mqLzjPbHXOTaoTtQ",
+      "Fw9qlUb0ENOKWa_5HfXliw",
       "credentialDescription",
       "Bachelor's degree in computer science from Example University."
     ]
   },
   {
-    "digest": "fvNsZWbRQ_KuG-c9n6LRxWw630TcJR4w0688KKv8EeI",
-    "disclosure": "WyJBOGNPYy1DS012M1BWc2ZWbUcycGNnIiwiY3JlZGVudGlhbEltYWdlIix7ImlkIjoiaHR0cHM6Ly9iYWRnZXMuZXhhbXBsZS5jb20vaW1hZ2VzL2JhY2hlbG9yLWRlZ3JlZS5wbmciLCJjYXB0aW9uIjoiQmFjaGVsb3IncyBkZWdyZWUgYmFkZ2UifV0",
+    "digest": "22JAvKgrUVz-X_o0VqYChl2DprekNipwyCvqkOaX_4w",
+    "disclosure": "WyIzeXg0RlZ4VjdJUFZLd2hURUVNWFB3IiwiY3JlZGVudGlhbEltYWdlIix7ImlkIjoiaHR0cHM6Ly9iYWRnZXMuZXhhbXBsZS5jb20vaW1hZ2VzL2JhY2hlbG9yLWRlZ3JlZS5wbmciLCJjYXB0aW9uIjoiQmFjaGVsb3IncyBkZWdyZWUgYmFkZ2UifV0",
     "contents": [
-      "A8cOc-CKMv3PVsfVmG2pcg",
+      "3yx4FVxV7IPVKwhTEEMXPw",
       "credentialImage",
       {
         "id": "https://badges.example.com/images/bachelor-degree.png",
@@ -90,19 +90,19 @@
     ]
   },
   {
-    "digest": "IQXnreMjq6X6o6h4hF5p_73KjM2QJ9s9Ze-AnBZBIv0",
-    "disclosure": "WyJzVWdhNWJKWTllYzFFSG01dWxHV3NnIiwiYXdhcmRlZERhdGUiLCIyMDI2LTA2LTEyVDAwOjAwOjAwWiJd",
+    "digest": "vhbRBUcMhY-s_eqRdcvLI90BwHssjLVA8fwKhZKXTH0",
+    "disclosure": "WyI5MExuSEE3TVFjRkxIdGV1V1pHMzhnIiwiYXdhcmRlZERhdGUiLCIyMDI2LTA2LTEyVDAwOjAwOjAwWiJd",
     "contents": [
-      "sUga5bJY9ec1EHm5ulGWsg",
+      "90LnHA7MQcFLHteuWZG38g",
       "awardedDate",
       "2026-06-12T00:00:00Z"
     ]
   },
   {
-    "digest": "He0N1Pj5bCpSQxEnOiYUK-ifMK3pxMiZNotWzKwA0aQ",
-    "disclosure": "WyJEWkZrbGFmeWVlNnk0WmxINXRBS1RnIiwiaXNzdWVyIix7ImlkIjoiaHR0cHM6Ly9iYWRnZXMuZXhhbXBsZS5jb20iLCJuYW1lIjoiRXhhbXBsZSBCYWRnZXMiLCJ1cmwiOiJodHRwczovL2JhZGdlcy5leGFtcGxlLmNvbSJ9XQ",
+    "digest": "CVy6drJBwjthomVkAa2V1GSI0bNZNLt4pxuTpTwxSQc",
+    "disclosure": "WyJPZmt1akFIMXRQTmtDWFM2WjdRaVVBIiwiaXNzdWVyIix7ImlkIjoiaHR0cHM6Ly9iYWRnZXMuZXhhbXBsZS5jb20iLCJuYW1lIjoiRXhhbXBsZSBCYWRnZXMiLCJ1cmwiOiJodHRwczovL2JhZGdlcy5leGFtcGxlLmNvbSJ9XQ",
     "contents": [
-      "DZFklafyee6y4ZlH5tAKTg",
+      "OfkujAH1tPNkCXS6Z7QiUA",
       "issuer",
       {
         "id": "https://badges.example.com",
@@ -112,10 +112,10 @@
     ]
   },
   {
-    "digest": "728gdTJXJMnte_qAGgi6as5HCnQbFTRexVX2nn6rJWI",
-    "disclosure": "WyJGT2tsNUd3TVBnaWpwa1FsaUZKSFlRIiwic291cmNlIix7ImlkIjoiaHR0cHM6Ly91bml2ZXJzaXR5LmV4YW1wbGUuY29tIiwibmFtZSI6IkV4YW1wbGUgVW5pdmVyc2l0eSIsInVybCI6Imh0dHBzOi8vdW5pdmVyc2l0eS5leGFtcGxlLmNvbSIsIm90aGVySWRlbnRpZmllciI6W3siaWRlbnRpZmllciI6IjAwMDQyIiwiaWRlbnRpZmllclR5cGUiOiJpZGVudGlmaWVyIn1dfV0",
+    "digest": "DLn-5jiuVb3kPnQnKiDNd66Kis7ltjeugsEosRX7bv4",
+    "disclosure": "WyJRWTNDTHFnd3JRN09PX1prR3Y4WHFBIiwic291cmNlIix7ImlkIjoiaHR0cHM6Ly91bml2ZXJzaXR5LmV4YW1wbGUuY29tIiwibmFtZSI6IkV4YW1wbGUgVW5pdmVyc2l0eSIsInVybCI6Imh0dHBzOi8vdW5pdmVyc2l0eS5leGFtcGxlLmNvbSIsIm90aGVySWRlbnRpZmllciI6W3siaWRlbnRpZmllciI6IjAwMDQyIiwiaWRlbnRpZmllclR5cGUiOiJpZGVudGlmaWVyIn1dfV0",
     "contents": [
-      "FOkl5GwMPgijpkQliFJHYQ",
+      "QY3CLqgwrQ7OO_ZkGv8XqA",
       "source",
       {
         "id": "https://university.example.com",
@@ -131,10 +131,10 @@
     ]
   },
   {
-    "digest": "npQJPyIl1AeNRy6AJjWtDB96wepD_1pVXKSEeSixkU0",
-    "disclosure": "WyJxbDNHLXN3T1JRYjdxeFNRODlRRVpnIiwiYWNoaWV2ZW1lbnQiLHsiaWQiOiJ1cm46dXVpZDphNGU2YzJiOC0xZDNmLTRiNWEtOWM3ZS02ZjhkMGEyYjRjMTkiLCJhY2hpZXZlbWVudFR5cGUiOiJCYWNoZWxvckRlZ3JlZSIsIm5hbWUiOiJCYWNoZWxvciBvZiBTY2llbmNlIiwiZGVzY3JpcHRpb24iOiJGaXJzdC1jeWNsZSBkZWdyZWUgaW4gY29tcHV0ZXIgc2NpZW5jZSAoMTgwIEVDVFMgY3JlZGl0cykuIiwiZmllbGRPZlN0dWR5IjoiQ29tcHV0ZXIgU2NpZW5jZSIsImNyZWRpdHNBdmFpbGFibGUiOjE4MCwiY3JpdGVyaWEiOnsibmFycmF0aXZlIjoiQ29tcGxldGUgMTgwIEVDVFMgY3JlZGl0cyBvZiBzdHVkaWVzLCBpbmNsdWRpbmcgYSBiYWNoZWxvcidzIHRoZXNpcy4ifX1d",
+    "digest": "ESI6faF6HxLT6ZbfPffyMwNKmkdGjp5USQtDXNltkHk",
+    "disclosure": "WyI0d0YzbTlSdFNiVU5KUURJN3RPRW1RIiwiYWNoaWV2ZW1lbnQiLHsiaWQiOiJ1cm46dXVpZDphNGU2YzJiOC0xZDNmLTRiNWEtOWM3ZS02ZjhkMGEyYjRjMTkiLCJhY2hpZXZlbWVudFR5cGUiOiJCYWNoZWxvckRlZ3JlZSIsIm5hbWUiOiJCYWNoZWxvciBvZiBTY2llbmNlIiwiZGVzY3JpcHRpb24iOiJGaXJzdC1jeWNsZSBkZWdyZWUgaW4gY29tcHV0ZXIgc2NpZW5jZSAoMTgwIEVDVFMgY3JlZGl0cykuIiwiZmllbGRPZlN0dWR5IjoiQ29tcHV0ZXIgU2NpZW5jZSIsImNyZWRpdHNBdmFpbGFibGUiOjE4MCwiY3JpdGVyaWEiOnsibmFycmF0aXZlIjoiQ29tcGxldGUgMTgwIEVDVFMgY3JlZGl0cyBvZiBzdHVkaWVzLCBpbmNsdWRpbmcgYSBiYWNoZWxvcidzIHRoZXNpcy4ifX1d",
     "contents": [
-      "ql3G-swORQb7qxSQ89QEZg",
+      "4wF3m9RtSbUNJQDI7tOEmQ",
       "achievement",
       {
         "id": "urn:uuid:a4e6c2b8-1d3f-4b5a-9c7e-6f8d0a2b4c19",
@@ -150,28 +150,28 @@
     ]
   },
   {
-    "digest": "NM6Uj9cfresT0TzdjyPru-m0Uw6zk6tHOixOgFq4UYA",
-    "disclosure": "WyI3amtSQjcxd1UxM3BON042bmV5eUl3IiwiY3JlZGl0c0Vhcm5lZCIsMTgwXQ",
+    "digest": "zwLuzSPGEUkN-xGjkjReuVJe8_Xo-fJfGAl2JhwC6fI",
+    "disclosure": "WyI0cTRTWk1vdjF4MGJSZ1pBazdiNDJBIiwiY3JlZGl0c0Vhcm5lZCIsMTgwXQ",
     "contents": [
-      "7jkRB71wU13pN7N6neyyIw",
+      "4q4SZMov1x0bRgZAk7b42A",
       "creditsEarned",
       180
     ]
   },
   {
-    "digest": "sapwoapKnIfhsQYCPp6J8cElM-72BU6KrD_NGTU5TiY",
-    "disclosure": "WyJKaFVzZWo3VlBpNWFVSm1CdFJBdHlBIiwiYWN0aXZpdHlTdGFydERhdGUiLCIyMDIzLTA5LTAxVDAwOjAwOjAwWiJd",
+    "digest": "1ze_aSKuTwVFr8NAk01POZNU-RUf1X3ec24-OX_DAt8",
+    "disclosure": "WyJscEdMLWtLR2xPLWkzSnBmd1FJR25RIiwiYWN0aXZpdHlTdGFydERhdGUiLCIyMDIzLTA5LTAxVDAwOjAwOjAwWiJd",
     "contents": [
-      "JhUsej7VPi5aUJmBtRAtyA",
+      "lpGL-kKGlO-i3JpfwQIGnQ",
       "activityStartDate",
       "2023-09-01T00:00:00Z"
     ]
   },
   {
-    "digest": "e_KaUoTvf5VRiDa4AeHO9M82QWtLYdWVVud5Cz857Ng",
-    "disclosure": "WyJ1WndvZmphZHlxQ3hNUGVVN05VM3lnIiwiYWN0aXZpdHlFbmREYXRlIiwiMjAyNi0wNS0zMVQwMDowMDowMFoiXQ",
+    "digest": "qavWRExPQM_b8H1ghsJwoZ6A_dQIELg4SCjo7novMeE",
+    "disclosure": "WyJmc1BQcE5uSTNkbFE0c05Za0owLTVRIiwiYWN0aXZpdHlFbmREYXRlIiwiMjAyNi0wNS0zMVQwMDowMDowMFoiXQ",
     "contents": [
-      "uZwofjadyqCxMPeU7NU3yg",
+      "fsPPpNnI3dlQ4sNYkJ0-5Q",
       "activityEndDate",
       "2026-05-31T00:00:00Z"
     ]

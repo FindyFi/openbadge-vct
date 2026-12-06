@@ -38,6 +38,8 @@ jobs:
               credentials/student-status/3.0.0/StudentStatusVCT.json credentials/student-status/3.1.0/StudentStatusVCT.json \
               examples/dcql-query.json \
               rulebooks/open-badge/0.1/rulebook-open-badge.html rulebooks/open-badge/0.1/schema-meta.json \
+              rulebooks/open-badge/0.2/rulebook-open-badge.html rulebooks/open-badge/0.2/schema-meta.json \
+              specs/openid-federation-subordinate-historical-keys-1_0.html \
               rulebooks/student-status/0.1/rulebook-student-status.html rulebooks/student-status/0.1/schema-meta.json; do
             [ -e "_site/$f" ] || { echo "::error::_site/$f is missing"; status=1; }
           done

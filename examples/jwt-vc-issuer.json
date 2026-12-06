@@ -5,9 +5,9 @@
       {
         "kty": "EC",
         "crv": "P-256",
-        "x": "M0H9R6ZDZ3oKMLuTol9gwUJMEZXP10OTjSQp5IBGt3E",
-        "y": "gPbc74Od6t2BLHIeRkhnQgyddD8aaCjZ43j5mCd5q5U",
-        "kid": "badge-signing-key-1",
+        "x": "EbDcwFWSJyZixPoCiQ_P0X307l8qrK0bUUClYSmrKTs",
+        "y": "5u5usDkVmWQRMbG7SWJmboXZxrtWn78DGjp9VG2lRRs",
+        "kid": "d4K4jj-G7CQfVukEykKqrboF8mQJdh-lSqRyedIxmXs",
         "use": "sig",
         "alg": "ES256"
       }
