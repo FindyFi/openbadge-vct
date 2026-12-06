@@ -32,7 +32,6 @@ from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "examples" / "sd-jwt-vc"
 ISSUER = "https://badges.example.com"
-KID = "badge-signing-key-1"
 IAT = 1792108800  # 2026-10-16T00:00:00Z
 # Claims that stay visible: needed to validate or process the credential.
 ALWAYS_VISIBLE = {"iss", "iat", "nbf", "exp", "vct", "vct#integrity", "cnf", "status"}
@@ -57,6 +56,13 @@ def public_jwk(key: ec.EllipticCurvePrivateKey, **extra) -> dict:
         "y": b64url(nums.y.to_bytes(32, "big")),
         **extra,
     }
+
+
+def thumbprint(key: ec.EllipticCurvePrivateKey) -> str:
+    """SHA-256 JWK Thumbprint (RFC 7638), the kid that Rulebook 0.2 requires."""
+    jwk = public_jwk(key)
+    members = {m: jwk[m] for m in ("crv", "kty", "x", "y")}
+    return b64url(hashlib.sha256(json.dumps(members, separators=(",", ":"), sort_keys=True).encode()).digest())
 
 
 def sign_es256(key: ec.EllipticCurvePrivateKey, data: bytes) -> bytes:
@@ -105,7 +111,7 @@ def issue(name: str, issuer_key: ec.EllipticCurvePrivateKey) -> None:
     payload["_sd"] = sorted(d["digest"] for d in decoded)
     payload["_sd_alg"] = "sha-256"
 
-    header = {"alg": "ES256", "typ": "dc+sd-jwt", "kid": KID}
+    header = {"alg": "ES256", "typ": "dc+sd-jwt", "kid": thumbprint(issuer_key)}
     signing_input = f"{b64url_json(header)}.{b64url_json(payload)}"
     jwt = f"{signing_input}.{b64url(sign_es256(issuer_key, signing_input.encode()))}"
     # No Key Binding JWT: SD-JWT ends with "~" after the last disclosure.
@@ -124,7 +130,7 @@ def main():
         issue(name, issuer_key)
     write_json(ROOT / "examples" / "jwt-vc-issuer.json", {
         "issuer": ISSUER,
-        "jwks": {"keys": [public_jwk(issuer_key, kid=KID, use="sig", alg="ES256")]},
+        "jwks": {"keys": [public_jwk(issuer_key, kid=thumbprint(issuer_key), use="sig", alg="ES256")]},
     })
 
 

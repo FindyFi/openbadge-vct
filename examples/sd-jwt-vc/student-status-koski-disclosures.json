@@ -1,81 +1,81 @@
 [
   {
-    "digest": "TbM-scedHPQAntnYG3cWLaahi9l3Wkh7qyATIZx_gnU",
-    "disclosure": "WyI2VTlrTWlxeEpVdjNnMUdLNmVYdG13Iiwic3ViIiwidXJuOm9pZDoxLjIuMjQ2LjU2Mi4yNC4wMDAwMDAwMDAwMSJd",
+    "digest": "HcfD2P-XGWizRnZeronj4QJ0jp_dBlD62gh2NUC0Wcc",
+    "disclosure": "WyJtM0lvRnhpS080dHZyOV82bVhvd2l3Iiwic3ViIiwidXJuOm9pZDoxLjIuMjQ2LjU2Mi4yNC4wMDAwMDAwMDAwMSJd",
     "contents": [
-      "6U9kMiqxJUv3g1GK6eXtmw",
+      "m3IoFxiKO4tvr9_6mXowiw",
       "sub",
       "urn:oid:1.2.246.562.24.00000000001"
     ]
   },
   {
-    "digest": "AAS2237Zvpeb22g_jsPPEeQOLn-31W9M3eaTU112gKE",
-    "disclosure": "WyJyY1ZfaFc3NkN5ZFR0NXdJZ2QtdjJnIiwiZ2l2ZW5fbmFtZSIsIlRlc3RpIE1hdHRpIl0",
+    "digest": "sgzS92JPG2wc4UxWTayWlWgHgP6MskN_7oJ5sTOVdjE",
+    "disclosure": "WyI2Slp0MHQxWHMyZnBYTFhFUFQ4SlZnIiwiZ2l2ZW5fbmFtZSIsIlRlc3RpIE1hdHRpIl0",
     "contents": [
-      "rcV_hW76CydTt5wIgd-v2g",
+      "6JZt0t1Xs2fpXLXEPT8JVg",
       "given_name",
       "Testi Matti"
     ]
   },
   {
-    "digest": "sdte0x6LAXsVA9HaaiMWcQkNWQslv_Os8uOH2qQ_6OM",
-    "disclosure": "WyJlZlowYXZNUXcxTFhTb2p6Um1hM1p3IiwiZmFtaWx5X25hbWUiLCJPcGlza2VsaWphIl0",
+    "digest": "vuiEOZJy5P9SFM0O_fdDW6oDrdAyzl4dXLo6-1OY9x8",
+    "disclosure": "WyJmcnhVR2FoMVZfSDV2ODZPTlp2QVVBIiwiZmFtaWx5X25hbWUiLCJPcGlza2VsaWphIl0",
     "contents": [
-      "efZ0avMQw1LXSojzRma3Zw",
+      "frxUGah1V_H5v86ONZvAUA",
       "family_name",
       "Opiskelija"
     ]
   },
   {
-    "digest": "VSTpcYVxZg_mxXkTyTX8t3hQ192jcusma7JwZ8RyfPE",
-    "disclosure": "WyJwTXdsMUFVRU1UOVpYdjEyQVQteGZRIiwiYmlydGhkYXRlIiwiMjAwOC0wMy0xNCJd",
+    "digest": "8FiB9tU7Y4GSGOXmv4udbDIBH9XKtWQ5VjEraoSve00",
+    "disclosure": "WyJiRzdQZGN1TVVQM2ozVlZzdmk1VFN3IiwiYmlydGhkYXRlIiwiMjAwOC0wMy0xNCJd",
     "contents": [
-      "pMwl1AUEMT9ZXv12AT-xfQ",
+      "bG7PdcuMUP3j3VVsvi5TSw",
       "birthdate",
       "2008-03-14"
     ]
   },
   {
-    "digest": "jd2kHUfVzGTXesHfpYCj60_EgwVi4oXFCZ8J3t8jCAQ",
-    "disclosure": "WyJ5X0VYbE9BVmx4bUpSZGtHZnFWbXFBIiwiaW5zdGl0dXRpb25fbmFtZSIsIkVzaW1lcmtraWx1a2lvIl0",
+    "digest": "OxBvXPgt9NKd0XHbvyca8SMHoSVNN1na6Y4RaqC3f0E",
+    "disclosure": "WyJvdl9QaFhPRENEX3phTzcxTU5qZUZBIiwiaW5zdGl0dXRpb25fbmFtZSIsIkVzaW1lcmtraWx1a2lvIl0",
     "contents": [
-      "y_EXlOAVlxmJRdkGfqVmqA",
+      "ov_PhXODCD_zaO71MNjeFA",
       "institution_name",
       "Esimerkkilukio"
     ]
   },
   {
-    "digest": "FOAyaoTSQqWZE5Ni--4BvQujQnQU8bT3ou07sowKNgQ",
-    "disclosure": "WyJQdXZxRFN4QnFGdnFSUkhXT2txX29nIiwiaW5zdGl0dXRpb25faWQiLCJ1cm46b2lkOjEuMi4yNDYuNTYyLjEwLjAwMDAwMDAwMDAyIl0",
+    "digest": "BVtcbFHhBINw2kHLYWfmL_p2FGOIN2qKOd41RI1n0qk",
+    "disclosure": "WyJpbm9SV2dnNXo0WU9LYXQ5bGNHc2tBIiwiaW5zdGl0dXRpb25faWQiLCJ1cm46b2lkOjEuMi4yNDYuNTYyLjEwLjAwMDAwMDAwMDAyIl0",
     "contents": [
-      "PuvqDSxBqFvqRRHWOkq_og",
+      "inoRWgg5z4YOKat9lcGskA",
       "institution_id",
       "urn:oid:1.2.246.562.10.00000000002"
     ]
   },
   {
-    "digest": "1w-Nsn0ccys0u92G_W58yxuEzOuTlm8kgIdfjYidqCQ",
-    "disclosure": "WyJQTklsSjY4M2t6Q0wyNFFuazdBV0lnIiwiaW5zdGl0dXRpb25fY29kZSIsIjAwMDAwIl0",
+    "digest": "ZlLXeIvqcj0V100WRfVyU2ZcEkXhD_ERIThKMdsRFjc",
+    "disclosure": "WyJyY2JKYTVYMTlMRk9UYUxVWTBmVVJ3IiwiaW5zdGl0dXRpb25fY29kZSIsIjAwMDAwIl0",
     "contents": [
-      "PNIlJ683kzCL24Qnk7AWIg",
+      "rcbJa5X19LFOTaLUY0fURw",
       "institution_code",
       "00000"
     ]
   },
   {
-    "digest": "1bfUMtIUS9_DVDpAjP-kvYUnUc8uLfpMnMDXqalPZ1M",
-    "disclosure": "WyJ4TVhsc1RJazBIRU5YaDNnMmtNR1FRIiwicHJvZ3JhbW1lIiwiTHVraW9uIG9wcGltw6TDpHLDpCJd",
+    "digest": "Oev4oDG-BiFtkbACguQzr6Yp85B33WBRnpG0TSZkPs4",
+    "disclosure": "WyIybVZ1RWxyZk1ZcXdXUmNudFR2UGZRIiwicHJvZ3JhbW1lIiwiTHVraW9uIG9wcGltw6TDpHLDpCJd",
     "contents": [
-      "xMXlsTIk0HENXh3g2kMGQQ",
+      "2mVuElrfMYqwWRcntTvPfQ",
       "programme",
       "Lukion oppimäärä"
     ]
   },
   {
-    "digest": "iCBP2TCjfhJgFU3emkVVihsjZ3sk-nEUx8ZcX38AYtY",
-    "disclosure": "WyJRcEhFMWpTYlo2MXE4ZjktY2pDa2ZnIiwic3RhcnRfZGF0ZSIsIjIwMjQtMDgtMDgiXQ",
+    "digest": "6S0sL20ItunE8rfIGYKvGn7BjXV7WQZQouqWxSjHqCM",
+    "disclosure": "WyJMVk9PTExqWHVNeWVjdjBTUkZNY3JBIiwic3RhcnRfZGF0ZSIsIjIwMjQtMDgtMDgiXQ",
     "contents": [
-      "QpHE1jSbZ61q8f9-cjCkfg",
+      "LVOOLLjXuMyecv0SRFMcrA",
       "start_date",
       "2024-08-08"
     ]

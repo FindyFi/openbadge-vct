@@ -127,13 +127,13 @@ All of the example files are in [`examples/`](examples/). The badge, written as 
 }
 ```
 
-The issuer signs it as an SD-JWT. The JWT header ([`openbadge-header.json`](examples/sd-jwt-vc/openbadge-header.json)) names the key from the issuer's `jwt-vc-issuer` metadata:
+The issuer signs it as an SD-JWT. The JWT header ([`openbadge-header.json`](examples/sd-jwt-vc/openbadge-header.json)) names the key from the issuer's `jwt-vc-issuer` metadata. The `kid` is the key's JWK thumbprint ([RFC 7638](https://www.rfc-editor.org/rfc/rfc7638)), as [Rulebook 0.2](rulebooks/open-badge/0.2/rulebook-open-badge.md) requires:
 
 ```json
 {
   "alg": "ES256",
   "typ": "dc+sd-jwt",
-  "kid": "badge-signing-key-1"
+  "kid": "d4K4jj-G7CQfVukEykKqrboF8mQJdh-lSqRyedIxmXs"
 }
 ```
 
@@ -179,7 +179,7 @@ Wallets and verifiers find the key that signed the credential at `https://badges
   "issuer": "https://badges.example.com",
   "jwks": {
     "keys": [
-      { "kty": "EC", "crv": "P-256", "x": "…", "y": "…", "kid": "badge-signing-key-1", "use": "sig", "alg": "ES256" }
+      { "kty": "EC", "crv": "P-256", "x": "…", "y": "…", "kid": "d4K4jj-G7CQfVukEykKqrboF8mQJdh-lSqRyedIxmXs", "use": "sig", "alg": "ES256" }
     ]
   }
 }
@@ -288,8 +288,10 @@ Draft Attestation Rulebooks specify the two types as attestation types for EUDI 
 
 | Type | Rulebook | Record |
 | --- | --- | --- |
-| Open Badge 4.0.0 | [0.1](rulebooks/open-badge/0.1/rulebook-open-badge.md) | [`schema-meta.json`](rulebooks/open-badge/0.1/schema-meta.json) |
+| Open Badge 4.0.0 | [0.2](rulebooks/open-badge/0.2/rulebook-open-badge.md) ([0.1](rulebooks/open-badge/0.1/rulebook-open-badge.md)) | [`schema-meta.json`](rulebooks/open-badge/0.2/schema-meta.json) |
 | Student status 3.1.0 | [0.1](rulebooks/student-status/0.1/rulebook-student-status.md) | [`schema-meta.json`](rulebooks/student-status/0.1/schema-meta.json) |
+
+An Open Badge can stay valid for decades while its issuer changes signing keys every few months. Rulebook 0.2 therefore has the issuer's superior in the federation keep the history of the issuer's signing keys, so that a Relying Party can check that a key was in use when an attestation was issued and hasn't been compromised since. The history is published at an endpoint defined in a draft extension of OpenID Federation, [Subordinate Historical Keys](specs/openid-federation-subordinate-historical-keys-1_0.md), which we intend to propose to the OpenID Connect Working Group.
 
 ## Regenerating the examples
 
