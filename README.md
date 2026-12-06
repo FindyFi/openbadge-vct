@@ -245,7 +245,7 @@ Verifiers can ask for a badge over [OpenID4VP](https://openid.net/specs/openid-4
 A student status says that the holder is enrolled as a student at an educational institution, according to the issuer's study records. The issuer can be the institution itself or a service that reads a study register. It is a type of its own, not an Open Badge, with flat claims in the style of the [EU PID](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog), so a verifier such as a shop giving a student discount can ask for exactly what it needs:
 
 ```text
-https://openbadge.digicredential.eu/credentials/student-status/3.0.0/StudentStatusVCT.json
+https://openbadge.digicredential.eu/credentials/student-status/3.1.0/StudentStatusVCT.json
 ```
 
 The type metadata gives the name and description in the same seven languages, labels for every claim, hot pink and navy colours, and a [card template](templates/svg/StudentStatus_v1.svg). The `sd` column is the type metadata's `sd`: `allowed` claims can be selectively disclosed, `never` claims are always shown. A verifier can then check that the holder is enrolled at bachelor's level until August 2027 without learning who they are or where they study.
@@ -262,7 +262,7 @@ The type metadata gives the name and description in the same seven languages, la
 | `education_level`, `education_level_name` | `6`, `Bachelor's or equivalent level` (here [ISCED 2011](https://uis.unesco.org/en/topic/international-standard-classification-education-isced); a national classification also works) | `never` |
 | `education_type`, `education_type_name` | `higher_education`, `Higher education` | `never` |
 | `programme` | `Bachelor of Science in Computer Science` | `allowed` |
-| `start_date` | `2024-09-01` | `never` |
+| `start_date` | `2024-09-01` | `allowed` |
 | `expiry_date` | `2027-08-31` (mandatory) | `never` |
 | `issuance_date` | `2026-10-20`, the date the status was checked (mandatory) | `never` |
 | `issuing_country` | `FI` (ISO 3166-1 alpha-2) | `never` |
@@ -282,9 +282,15 @@ The card shows these claims and no fixed text. The expiry date is shown beside a
 
 Issue it like a badge: sign the claims as a `dc+sd-jwt` with the `vct` above, and offer it with its own credential configuration. The examples are [`student-status-claims.json`](examples/sd-jwt-vc/student-status-claims.json), the signed [`student-status.sd-jwt`](examples/sd-jwt-vc/student-status.sd-jwt), the `StudentStatusSdJwtVc` configuration in [`openid-credential-issuer.json`](examples/openid-credential-issuer.json), and a DCQL query that asks only for the status, the level and the expiry date ([`dcql-query-student-status.json`](examples/dcql-query-student-status.json)). Pin the type metadata with `vct#integrity`, as the examples do.
 
-## Attestation rulebook
+## Attestation rulebooks
 
-A draft [Attestation Rulebook](rulebooks/open-badge/0.1/rulebook-open-badge.md) specifies the Open Badge as an attestation type for EUDI Wallets, following the [EU rulebook template](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/tree/main/template). It sets the rules the type metadata can't express: which claims must or may be selectively disclosable, holder binding, trust through OpenID Federation, and revocation. [`schema-meta.json`](rulebooks/open-badge/0.1/schema-meta.json) is the matching machine-readable record for a catalogue of attestations ([EC TS11](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md), section 4.3).
+Draft Attestation Rulebooks specify the two types as attestation types for EUDI Wallets, following the [EU rulebook template](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/tree/main/template). They set the rules the type metadata can't express: which claims must or may be selectively disclosable, holder binding, trust through OpenID Federation, and revocation. Each has a matching machine-readable `schema-meta.json` record for a catalogue of attestations ([EC TS11](https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts11-interfaces-and-formats-for-catalogue-of-attributes-and-catalogue-of-schemes.md), section 4.3).
+
+| Type | Rulebook | Record |
+| --- | --- | --- |
+| Open Badge 4.0.0 | [0.1](rulebooks/open-badge/0.1/rulebook-open-badge.md) | [`schema-meta.json`](rulebooks/open-badge/0.1/schema-meta.json) |
+| Student status 3.1.0 | [0.1](rulebooks/student-status/0.1/rulebook-student-status.md) | [`schema-meta.json`](rulebooks/student-status/0.1/schema-meta.json) |
+
 ## Regenerating the examples
 
 `scripts/generate_examples.py` signs each `*-claims.json` in `examples/sd-jwt-vc/` with a new ES256 key and rewrites the other files in `examples/`. The claims that the type metadata marks `"sd": "never"` stay visible; the others become disclosures. It needs `pip install cryptography`.
@@ -305,8 +311,9 @@ A published version doesn't change. Changes are published as a new version under
 | v3 | `https://openbadge.digicredential.eu/credentials/v3/OpenBadgeVCT.json` | The holder's full name is `name`, and the credential's name, description and image are `credentialName`, `credentialDescription` and `credentialImage`. New `issuer` and `source` claims. The card shows `source.name` and no badge image. `achievement` is mandatory. Served as `application/json`. |
 | v2 | `https://openbadge.digicredential.eu/credentials/v2/OpenBadgeVCT` | Labels for `identifier`, `identifier[].identityHash`, `given_name` and `family_name`. Otherwise the same as v1, including the card template. |
 | v1 | `https://openbadge.digicredential.eu/credentials/v1/OpenBadgeVCT` | First version. Still valid for credentials issued with it. |
+| Student status 3.1.0 | `https://openbadge.digicredential.eu/credentials/student-status/3.1.0/StudentStatusVCT.json` | `start_date` can be selectively disclosed (`sd` `allowed`), so a student can prove enrolment without revealing how long they have studied. Otherwise the same as 3.0.0. |
 | Student status 3.0.0 | `https://openbadge.digicredential.eu/credentials/student-status/3.0.0/StudentStatusVCT.json` | The same as Student status v2, under a SemVer URL. |
 | Student status v2 | `https://openbadge.digicredential.eu/credentials/student-status/v2/StudentStatusVCT.json` | For any issuer: the descriptions don't name a national register, and the `institution_id` label doesn't say OID. Served as `application/json`. Otherwise the same as v1, including the card template. |
 | Student status v1 | `https://openbadge.digicredential.eu/credentials/student-status/v1/StudentStatusVCT` | First version. |
 
-Issue new Open Badges with 4.0.0 and new student statuses with Student status 3.0.0.
+Issue new Open Badges with 4.0.0 and new student statuses with Student status 3.1.0.
