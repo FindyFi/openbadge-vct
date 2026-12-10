@@ -72,7 +72,7 @@ An attestation of this type states one fact: the holder is a student at the inst
 - `enrolment_status` is `enrolled` when the study records show the holder as enrolled on the day of issuance. An issuer SHALL NOT issue an attestation of this type to a holder whom its study records don't show as enrolled on that day.
 - `expiry_date` is the last day of the registration period for which the study records show the holder as enrolled, plus at most one month ([section 2.2](#22-mandatory-attributes)).
 
-Data types: *string* is a JSON string. *full-date* is a date in the format `YYYY-MM-DD` of [RFC 3339], section 5.6, without a time zone; it is a calendar date in the country of the educational institution. *number* is a JSON number. Names are in the language the institution or the issuer records them in; there are no language variants. `education_level` SHOULD be an [ISCED 2011] level; `education_type` is a code of the issuer's or a national classification ([Annex A](#annex-a-open-issues)).
+Data types: *string* is a JSON string. *full-date* is a date in the format `YYYY-MM-DD` of [RFC 3339], section 5.6, without a time zone; it is a calendar date in the country of the educational institution. *number* is a JSON number. Names are in the language the institution or the issuer records them in; there are no language variants. `education_level` SHOULD be an [ISCED 2011] level; `education_type` is a code of the issuer's or a national classification.
 
 Regarding ARB_12 of [Topic 12]: an attestation of this type is a non-qualified EAA, so it SHALL NOT carry the `category` claim. [ETSI TS 119 472-1] reserves that claim for QEAA and PuB-EAA (requirement EAA-5.2.2.1-01).
 
@@ -271,7 +271,7 @@ This Rulebook doesn't require a particular eID means or level of assurance for i
 
 - The issuer SHALL authenticate the person in a way that links them to the study records, for example with the institution's own login or with a national eID whose identifier the study records hold. The issuer SHOULD use electronic identification at assurance level substantial or high where it can.
 - The issuer SHALL take the attributes of chapter 2 from the study records, never from what the person receiving the attestation enters.
-- The issuer SHALL issue the attestation only to the holder themself. This version doesn't define issuing to a guardian or a person authorised to act for the holder ([Annex A](#annex-a-open-issues)).
+- The issuer SHALL issue the attestation only to the holder themself. This version doesn't define issuing to a guardian or a person authorised to act for the holder.
 
 Because the identification isn't fixed, the catalogue record gives the level of security `iso_18045_basic`.
 
@@ -336,7 +336,7 @@ In the catalogue of attestations, this trust model is recorded as a `TrustAuthor
 
 Any entity in the federation of [section 5.1](#51-trust-model) MAY issue attestations of this type. This Rulebook sets no criteria of its own for admitting an issuer: whom the trust anchor admits is decided under the Findynet Network's rules. It doesn't require the issuer to be the educational institution named in the attestation; `iss` and `institution_name` can name different organisations, for example when a service reads a national study register.
 
-A Relying Party therefore can't tell from the trust chain alone that an issuer holds the study records of the institution it names ([Annex A](#annex-a-open-issues)).
+A Relying Party therefore can't tell from the trust chain alone that an issuer holds the study records of the institution it names. A Relying Party that needs to know limits the issuers it accepts ([section 4.5](#45-verification-by-a-relying-party)).
 
 If an issuer is removed from the federation, its trust chain no longer resolves, and Relying Parties reject its attestations ([section 5.3](#53-verifying-the-issuer)), including those already issued.
 
@@ -451,12 +451,7 @@ The `SchemaMeta` record in [`schema-meta.json`](schema-meta.json) follows the da
 
 ## Annex A: Open issues
 
-Questions to resolve before version 1.0:
-
-1. **Classifications.** No claim says which classification `education_level` and `education_type` follow. This version recommends ISCED 2011 for the level and leaves the type to the issuer. A later version may fix the classifications or add claims that name them.
-2. **Who may issue.** Any member of the federation may issue, whatever its relation to the institution ([section 5.2](#52-who-may-issue)). A later version may require the issuer to be the institution or a register that holds its records, or a trust mark may let a Relying Party see from the trust chain that an issuer holds them.
-3. **Governing framework documents.** The rules of the Findynet Network and of the Eligibility Verification Ecosystem are not yet published. Section 1.2 will name the documents, their versions and clauses, with links, once they are.
-4. **Acting for the holder.** This version defines neither issuing to nor revocation requests from a guardian or a person authorised to act for the holder, such as the parent of a pupil under age ([sections 4.2](#42-identification-of-the-subject) and [6.4](#64-revocation-at-the-holders-request)).
+None.
 
 [ARF]: https://eudi.dev/latest/
 [Topic 12]: https://eudi.dev/latest/annexes/annex-2/annex-2.02-high-level-requirements-by-topic/
