@@ -41,7 +41,8 @@ jobs:
               rulebooks/open-badge/0.2/rulebook-open-badge.html rulebooks/open-badge/0.2/schema-meta.json \
               rulebooks/open-badge/0.3/rulebook-open-badge.html rulebooks/open-badge/0.3/schema-meta.json \
               specs/openid-federation-subordinate-historical-keys-1_0.html \
-              rulebooks/student-status/0.1/rulebook-student-status.html rulebooks/student-status/0.1/schema-meta.json; do
+              rulebooks/student-status/0.1/rulebook-student-status.html rulebooks/student-status/0.1/schema-meta.json \
+              rulebooks/student-status/0.2/rulebook-student-status.html rulebooks/student-status/0.2/schema-meta.json; do
             [ -e "_site/$f" ] || { echo "::error::_site/$f is missing"; status=1; }
           done
           grep -q '{{achievement_name}}' _site/index.html || { echo "::error::Placeholders were substituted"; status=1; }

@@ -289,7 +289,7 @@ Draft Attestation Rulebooks specify the two types as attestation types for EUDI 
 | Type | Rulebook | Record |
 | --- | --- | --- |
 | Open Badge 4.0.0 | [0.3](rulebooks/open-badge/0.3/rulebook-open-badge.md) ([0.2](rulebooks/open-badge/0.2/rulebook-open-badge.md), [0.1](rulebooks/open-badge/0.1/rulebook-open-badge.md)) | [`schema-meta.json`](rulebooks/open-badge/0.3/schema-meta.json) |
-| Student status 3.1.0 | [0.1](rulebooks/student-status/0.1/rulebook-student-status.md) | [`schema-meta.json`](rulebooks/student-status/0.1/schema-meta.json) |
+| Student status 3.1.0 | [0.2](rulebooks/student-status/0.2/rulebook-student-status.md) ([0.1](rulebooks/student-status/0.1/rulebook-student-status.md)) | [`schema-meta.json`](rulebooks/student-status/0.2/schema-meta.json) |
 
 An Open Badge can stay valid for decades while its issuer changes signing keys every few months. Since 0.2, the rulebook therefore has the issuer's superior in the federation keep the history of the issuer's signing keys, so that a Relying Party can check that a key was in use when an attestation was issued and hasn't been compromised since. The history is published at an endpoint defined in a draft extension of OpenID Federation, [Subordinate Historical Keys](specs/openid-federation-subordinate-historical-keys-1_0.md), which we intend to propose to the OpenID Connect Working Group.
 
